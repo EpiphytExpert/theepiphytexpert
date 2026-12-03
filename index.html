@@ -377,3 +377,140 @@
                   </div>
                   <div>
                     <div class="price">${p.price} $ CAD</div>
+                                        <button class="${inCart ? '' : 'btn-primary'}" style="width:100%;" onclick="addToCart('${cat.id}','${variety.id}','${p.id}')">
+                      ${inCart ? (lang === 'fr' ? '✓ Dans le panier' : '✓ In cart') : (lang === 'fr' ? 'Choisir cette plante' : 'Select this plant')}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function addToCart(catId, varId, plantId) {
+    if (cart.some(i => i.id === plantId)) return;
+    const cat = CATALOG.find(c => c.id === catId);
+    const variety = cat.varieties.find(v => v.id === varId);
+    const plant = variety.plants.find(p => p.id === plantId);
+    cart.push({ id: plant.id, name: plant.name.fr, price: plant.price });
+    updateCartCount();
+    openVariety(catId, varId);
+  }
+
+  function removeFromCart(plantId) {
+    cart = cart.filter(i => i.id !== plantId);
+    updateCartCount();
+    renderCart();
+  }
+
+  function updateCartCount() {
+    document.getElementById('nav-cart').innerText = `${lang === 'fr' ? 'Panier' : 'Cart'} (${cart.length})`;
+  }
+
+  function openCart() {
+    renderCart();
+    document.getElementById('cart-modal').classList.add('active');
+  }
+
+  function renderCart() {
+    const container = document.getElementById('cart-items');
+    const checkout = document.getElementById('checkout-section');
+    if (cart.length === 0) {
+      container.innerHTML = `<p style="color:var(--muted);">${lang === 'fr' ? 'Votre panier est vide.' : 'Your cart is empty.'}</p>`;
+      checkout.style.display = 'none';
+      return;
+    }
+    checkout.style.display = 'block';
+    const mode = document.getElementById('delivery-mode').value;
+    document.getElementById('address-group').style.display = mode === 'delivery' ? 'block' : 'none';
+    document.getElementById('input-address').required = (mode === 'delivery');
+
+    const subtotal = cart.reduce((sum, i) => sum + i.price, 0);
+    const shipping = mode === 'delivery' ? 20 : 0;
+    const total = subtotal + shipping;
+
+    container.innerHTML = cart.map(i => `
+      <div class="cart-item">
+        <span>${i.name}</span>
+        <div>
+          <strong>${i.price} $</strong>
+          <button onclick="removeFromCart('${i.id}')" style="margin-left:0.5rem; padding:0.2rem 0.5rem;">✕</button>
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('cart-total').innerText = `Total : ${total} $ CAD`;
+  }
+
+  function prepareOrder(e) {
+    const orderId = 'TEE-' + Math.floor(1000 + Math.random() * 9000);
+    const mode = document.getElementById('delivery-mode').value;
+    const subtotal = cart.reduce((sum, i) => sum + i.price, 0);
+    const total = subtotal + (mode === 'delivery' ? 20 : 0);
+
+    document.getElementById('mail-subject').value = `Nouvelle commande ${orderId} - The Epiphyte Expert`;
+    document.getElementById('mail-order-id').value = orderId;
+    document.getElementById('mail-items').value = cart.map(i => `${i.name} (${i.price}$)`).join(' | ');
+    document.getElementById('mail-delivery').value = mode === 'delivery' ? 'Livraison Montréal (20$)' : 'Ramassage gratuit (H3S 2H8)';
+    document.getElementById('mail-total').value = `${total} $ CAD`;
+
+    localStorage.setItem('order_' + orderId, JSON.stringify({ status: 'recue', items: cart, total }));
+    alert(lang === 'fr'
+      ? `Votre numéro de commande est : ${orderId}\nNotez-le pour suivre votre commande sur le site !`
+      : `Your order number is: ${orderId}\nSave it to track your order on the website!`);
+  }
+
+  function openTracker() {
+    document.getElementById('track-modal').classList.add('active');
+  }
+
+  function checkOrderStatus() {
+    const code = document.getElementById('track-input').value.trim().toUpperCase();
+    const res = document.getElementById('track-result');
+    const savedLocal = JSON.parse(localStorage.getItem('order_' + code) || 'null');
+    const official = COMMANDES_STATUTS[code];
+
+    const status = official ? official.status : (savedLocal ? savedLocal.status : null);
+
+    if (!status) {
+      res.innerHTML = `<p style="color:#f87171; margin-top:1rem;">${lang === 'fr' ? 'Numéro introuvable. Vérifiez votre courriel de confirmation.' : 'Order number not found. Check your confirmation email.'}</p>`;
+      return;
+    }
+
+    const orderLevels = ['recue', 'interac', 'preparation', 'prete'];
+    const currentIdx = orderLevels.indexOf(status);
+
+    res.innerHTML = `
+      <div class="status-box">
+        <strong>Commande ${code}</strong>
+        <div class="steps">
+          <div class="step ${currentIdx >= 0 ? 'done' : ''}">1. ${lang === 'fr' ? 'Commande reçue' : 'Order received'}</div>
+          <div class="step ${currentIdx >= 1 ? 'done' : ''}">2. ${lang === 'fr' ? 'Paiement Interac accepté' : 'Interac payment accepted'}</div>
+          <div class="step ${currentIdx >= 2 ? 'done' : ''}">3. ${lang === 'fr' ? 'En préparation' : 'Preparing order'}</div>
+          <div class="step ${currentIdx >= 3 ? 'done' : ''}">4. ${lang === 'fr' ? 'Prête (H3S 2H8 / Livraison)' : 'Ready (H3S 2H8 / Delivery)'}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('active');
+  }
+
+  function toggleLang() {
+    lang = lang === 'fr' ? 'en' : 'fr';
+    document.getElementById('lang-btn').innerText = lang === 'fr' ? 'EN' : 'FR';
+    document.getElementById('nav-shop').innerText = lang === 'fr' ? 'Boutique' : 'Shop';
+    document.getElementById('nav-track').innerText = lang === 'fr' ? 'Suivi commande' : 'Track order';
+    updateCartCount();
+    goHome();
+  }
+
+  goHome();
+</script>
+</body>
+</html>
+
