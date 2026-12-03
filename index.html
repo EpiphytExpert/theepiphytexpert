@@ -238,7 +238,23 @@
     .how{grid-template-columns:1fr 1fr}
     .nav-btn.hide-sm{display:none}
   }
-  @media (max-width:480px){.how{grid-template-columns:1fr}.logo span.full{display:none}}
+  @media (max-width:480px){.how{grid-template-columns:1fr}.logo{font-size:.82rem;letter-spacing:.04em}}
+  /* Menu téléphone */
+  .nav-links{display:flex;gap:.4rem;align-items:center}
+  .cart-btn .bag{width:18px;height:18px}
+  @media (max-width:430px){.cart-word{display:none}.cart-btn{padding:.55rem .8rem}}
+  .burger{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);font-size:1.2rem;color:var(--text)}
+  @media (max-width:900px){
+    .bar,nav{flex-wrap:nowrap}
+    .logo{white-space:nowrap}
+    .burger{display:grid;place-items:center}
+    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:.5rem 5% 1rem}
+    .nav-links.open{display:flex}
+    .nav-links .nav-btn{text-align:left;padding:.85rem .4rem;border-radius:8px;font-size:1rem;color:var(--text)}
+    .dropdown>.nav-btn{display:none}
+    .dropdown .menu{display:grid;position:static;box-shadow:none;border:0;background:none;padding:0;min-width:0}
+    .dropdown .menu button{padding:.85rem .4rem;font-size:1rem;color:var(--text)}
+  }
 </style>
 </head>
 <body>
@@ -250,6 +266,7 @@
       <span class="full">THE <b>EPIPHYTE</b> EXPERT</span>
     </a>
     <nav>
+      <div class="nav-links" id="nav-links">
       <button class="nav-btn" onclick="go('boutique')" data-t="shop"></button>
       <button class="nav-btn" onclick="go('epiphyte')" data-t="epi"></button>
       <button class="nav-btn" onclick="go('services')" data-t="services"></button>
@@ -261,7 +278,9 @@
         </div>
       </div>
       <button class="nav-btn" onclick="toggleLang()" id="lang-btn">EN</button>
-      <button class="cart-btn" id="cart-btn" onclick="openCart()"><span data-t="cart"></span><span class="count" id="cart-count">0</span></button>
+      </div>
+      <button class="cart-btn" id="cart-btn" onclick="openCart()"><svg class="bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span data-t="cart" class="cart-word"></span><span class="count" id="cart-count">0</span></button>
+      <button class="burger" id="burger" onclick="toggleNav(event)" aria-label="Menu">☰</button>
     </nav>
   </div>
 </header>
@@ -680,7 +699,7 @@ function route(){
   const [, a, b] = location.hash.replace(/^#/,'').split('/');
   const c = CATALOG.find(x=>x.id===a), v = c && c.varieties.find(x=>x.id===b);
   view = PAGES.includes(a) && !b ? {name:a} : v ? {name:'variety', a, b} : c ? {name:'category', a} : {name:'home'};
-  closeCart(); document.getElementById('track-modal').classList.remove('show');
+  closeCart(); closeNav(); document.getElementById('track-modal').classList.remove('show');
   render(); window.scrollTo({top:0});
 }
 
@@ -1045,8 +1064,10 @@ function toast(msg){ const el=document.getElementById('toast'); el.textContent=m
 function toggleLang(){ lang = lang==='fr'?'en':'fr'; document.getElementById('lang-btn').textContent = lang==='fr'?'EN':'FR'; render(); if(document.getElementById('drawer').classList.contains('open')) renderCart(); }
 document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeCart(); document.getElementById('track-modal').classList.remove('show'); }});
 function toggleMenu(e){ e.stopPropagation(); document.getElementById('info-menu').classList.toggle('open'); }
-function closeMenu(){ document.getElementById('info-menu').classList.remove('open'); }
-document.addEventListener('click', e=>{ if(!e.target.closest('.dropdown')) closeMenu(); });
+function closeMenu(){ document.getElementById('info-menu').classList.remove('open'); closeNav(); }
+function toggleNav(e){ e.stopPropagation(); const n=document.getElementById('nav-links'); n.classList.toggle('open'); document.getElementById('burger').textContent = n.classList.contains('open') ? '✕' : '☰'; }
+function closeNav(){ document.getElementById('nav-links').classList.remove('open'); document.getElementById('burger').textContent = '☰'; }
+document.addEventListener('click', e=>{ if(!e.target.closest('.dropdown') && !e.target.closest('#nav-links')) closeMenu(); });
 
 window.addEventListener('hashchange', route);
 route();
