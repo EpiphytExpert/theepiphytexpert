@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Epiphyte Expert — Plantes Aquatiques & Épiphytes</title>
+  <style>
+    :root {
+      --bg: #080c0a;
+      --surface: #101814;
+      --surface-2: #17231d;
+      --accent: #22c55e;
+      --accent-dark: #15803d;
+      --text: #f3f7f4;
+      --muted: #9cb0a4;
+      --border: #23352c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(8, 12, 10, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .brand { font-size: 1.3rem; font-weight: 800; letter-spacing: 1px; color: var(--text); }
+    .brand span { color: var(--accent); }
+    nav { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+    button, .btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 0.55rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    button:hover { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #041309; border: none; }
+    .btn-primary:hover { background: #4ade80; }
+    .container { max-width: 1150px; margin: 0 auto; padding: 2rem 5%; }
+    .hero {
+      text-align: center; padding: 3.5rem 1rem; border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at top, #132a1e 0%, var(--bg) 70%);
+    }
+    .hero h1 { font-size: 2.3rem; margin-bottom: 0.5rem; }
+    .hero p { color: var(--muted); max-width: 600px; margin: 0 auto 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; display: flex; flex-direction: column; transition: 0.2s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card img { width: 100%; height: 210px; object-fit: cover; background: #0d1410; }
+    .card-body { padding: 1.2rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1rem; }
+    .price { font-size: 1.2rem; font-weight: 700; color: var(--accent); margin-bottom: 0.8rem; }
+    .breadcrumb { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; color: var(--muted); font-size: 0.95rem; }
+    .section-desc { color: var(--muted); margin-bottom: 1.5rem; max-width: 750px; }
+    .badge { display: inline-block; padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.8rem; font-weight: 700; background: var(--surface-2); color: var(--accent); margin-bottom: 0.5rem; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none;
+      justify-content: center; align-items: center; z-index: 100; padding: 1rem;
+    }
+    .modal-bg.active { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; padding: 1.5rem;
+    }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; margin-bottom: 0.35rem; font-size: 0.9rem; color: var(--muted); }
+    .form-group input, .form-group select {
+      width: 100%; padding: 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 0.95rem;
+    }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+    .status-box { background: var(--surface); border: 1px solid var(--border); padding: 1.5rem; border-radius: 12px; margin-top: 1.5rem; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+    .step { padding: 0.8rem; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); text-align: center; font-size: 0.85rem; color: var(--muted); }
+    .step.done { border-color: var(--accent); color: var(--text); background: #11261a; font-weight: 600; }
+    footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; margin-top: 3rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="brand" onclick="goHome(); return false;">THE <span>EPIPHYTE</span> EXPERT</a>
+  <nav>
+    <button onclick="goHome()" id="nav-shop">Boutique</button>
+    <button onclick="openTracker()" id="nav-track">Suivi commande</button>
+    <button onclick="openCart()" class="btn-primary" id="nav-cart">Panier (0)</button>
+    <button onclick="toggleLang()" id="lang-btn">EN</button>
+  </nav>
+</header>
+
+<main id="app"></main>
+
+<div class="modal-bg" id="cart-modal">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+      <h2 id="cart-title">Votre Panier</h2>
+      <button onclick="closeModal('cart-modal')">✕</button>
+    </div>
+    <div id="cart-items"></div>
+    <div id="checkout-section" style="margin-top:1rem;">
+      <div class="form-group">
+        <label id="lbl-delivery">Mode de réception</label>
+        <select id="delivery-mode" onchange="renderCart()">
+          <option value="pickup">Ramassage gratuit — Code postal H3S 2H8</option>
+          <option value="delivery">Livraison Montréal (+ 20.00 $)</option>
+        </select>
+      </div>
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;" id="pickup-note">
+        * L'adresse exacte à H3S 2H8 vous sera envoyée par courriel dès la confirmation de votre commande. Paiement par virement Interac après confirmation.
+      </p>
+      <div style="font-size:1.2rem; font-weight:700; margin-bottom:1rem;" id="cart-total">Total : 0 $</div>
+
+      <form action="https://formsubmit.co" method="POST" onsubmit="prepareOrder(event)">
+        <input type="hidden" name="_subject" id="mail-subject" value="Nouvelle commande - The Epiphyte Expert">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="Numero_Commande" id="mail-order-id">
+        <input type="hidden" name="Plantes_Commandees" id="mail-items">
+        <input type="hidden" name="Mode_Reception" id="mail-delivery">
+        <input type="hidden" name="Total_CAD" id="mail-total">
+
+        <div class="form-group">
+          <label id="lbl-name">Votre nom complet *</label>
+          <input type="text" name="Nom_Client" required placeholder="Ex: Alex Tremblay">
+        </div>
+        <div class="form-group">
+          <label id="lbl-email">Votre courriel (pour recevoir la confirmation et les infos Interac) *</label>
+          <input type="email" name="Email_Client" required placeholder="exemple@courriel.com">
+        </div>
+        <div class="form-group">
+          <label id="lbl-phone">Téléphone / TikTok (optionnel)</label>
+          <input type="text" name="Contact_Secondaire" placeholder="514-000-0000 ou @pseudo">
+        </div>
+        <div class="form-group" id="address-group" style="display:none;">
+          <label id="lbl-address">Adresse de livraison à Montréal *</label>
+          <input type="text" name="Adresse_Montreal" id="input-address" placeholder="Numéro, rue, appartement, code postal">
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%; padding:0.8rem;" id="btn-submit-order">
+          Envoyer la demande de commande
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="track-modal">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+      <h2 id="track-title">Suivi de commande</h2>
+      <button onclick="closeModal('track-modal')">✕</button>
+    </div>
+    <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1rem;" id="track-desc">
+      Entrez votre numéro de commande (ex: TEE-1042) pour vérifier l'état de votre paiement Interac et de votre préparation.
+    </p>
+    <div style="display:flex; gap:0.5rem;">
+      <input type="text" id="track-input" placeholder="TEE-XXXX" style="flex:1; padding:0.65rem; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text);">
+      <button class="btn-primary" onclick="checkOrderStatus()" id="btn-check">Vérifier</button>
+    </div>
+    <div id="track-result"></div>
+  </div>
+</div>
+
+<footer>
+  <p><strong>The Epiphyte Expert</strong> — Montréal (H3S 2H8) • TikTok: @theepiphytexpert</p>
+</footer>
+
+<script>
+  let lang = 'fr';
+  let cart = [];
+
+  const COMMANDES_STATUTS = {
+    "TEE-1001": { status: "preparation", client: "Exemple Client" }
+  };
+
+  const CATALOG = [
+    {
+      id: "bucephalandra",
+      name: { fr: "Bucephalandra", en: "Bucephalandra" },
+      desc: {
+        fr: "Plantes épiphytes rares originaires de Bornéo, appréciées pour leurs reflets métalliques et leur croissance lente.",
+        en: "Rare epiphytic plants native to Borneo, prized for their metallic sheen and slow growth."
+      },
+      image: "https://unsplash.com",
+      varieties: [
+        {
+          id: "buce-brownie",
+          name: { fr: "Bucephalandra Brownie Ghost", en: "Bucephalandra Brownie Ghost" },
+          desc: {
