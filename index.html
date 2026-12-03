@@ -1,511 +1,960 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Epiphyte Expert — Plantes Aquatiques & Épiphytes</title>
-  <style>
-    :root {
-      --bg: #080c0a;
-      --surface: #101814;
-      --surface-2: #17231d;
-      --accent: #22c55e;
-      --accent-dark: #15803d;
-      --text: #f3f7f4;
-      --muted: #9cb0a4;
-      --border: #23352c;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; }
-    a { color: inherit; text-decoration: none; }
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(8, 12, 10, 0.92); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
-    }
-    .brand { font-size: 1.3rem; font-weight: 800; letter-spacing: 1px; color: var(--text); }
-    .brand span { color: var(--accent); }
-    nav { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
-    button, .btn {
-      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      padding: 0.55rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem;
-      transition: 0.2s;
-    }
-    button:hover { border-color: var(--accent); }
-    .btn-primary { background: var(--accent); color: #041309; border: none; }
-    .btn-primary:hover { background: #4ade80; }
-    .container { max-width: 1150px; margin: 0 auto; padding: 2rem 5%; }
-    .hero {
-      text-align: center; padding: 3.5rem 1rem; border-bottom: 1px solid var(--border);
-      background: radial-gradient(circle at top, #132a1e 0%, var(--bg) 70%);
-    }
-    .hero h1 { font-size: 2.3rem; margin-bottom: 0.5rem; }
-    .hero p { color: var(--muted); max-width: 600px; margin: 0 auto 1.5rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      overflow: hidden; display: flex; flex-direction: column; transition: 0.2s;
-    }
-    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .card img { width: 100%; height: 210px; object-fit: cover; background: #0d1410; }
-    .card-body { padding: 1.2rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .card h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
-    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1rem; }
-    .price { font-size: 1.2rem; font-weight: 700; color: var(--accent); margin-bottom: 0.8rem; }
-    .breadcrumb { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; color: var(--muted); font-size: 0.95rem; }
-    .section-desc { color: var(--muted); margin-bottom: 1.5rem; max-width: 750px; }
-    .badge { display: inline-block; padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.8rem; font-weight: 700; background: var(--surface-2); color: var(--accent); margin-bottom: 0.5rem; }
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none;
-      justify-content: center; align-items: center; z-index: 100; padding: 1rem;
-    }
-    .modal-bg.active { display: flex; }
-    .modal {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; padding: 1.5rem;
-    }
-    .form-group { margin-bottom: 1rem; }
-    .form-group label { display: block; margin-bottom: 0.35rem; font-size: 0.9rem; color: var(--muted); }
-    .form-group input, .form-group select {
-      width: 100%; padding: 0.65rem; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--text); font-size: 0.95rem;
-    }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
-    .status-box { background: var(--surface); border: 1px solid var(--border); padding: 1.5rem; border-radius: 12px; margin-top: 1.5rem; }
-    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-top: 1rem; }
-    .step { padding: 0.8rem; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); text-align: center; font-size: 0.85rem; color: var(--muted); }
-    .step.done { border-color: var(--accent); color: var(--text); background: #11261a; font-weight: 600; }
-    footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; margin-top: 3rem; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Epiphyte Expert — Bucephalandra, Anubias & Fougères à Montréal</title>
+<meta name="description" content="Bucephalandra, Anubias et fougères aquatiques à Montréal. Choisissez la plante exacte en photo. Ramassage H3S 2H8 ou livraison Montréal." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070b09; --surface:#0e1612; --surface-2:#15211b; --line:#1f3027;
+    --accent:#3ddc84; --accent-2:#a3f7c4; --text:#eef5f0; --muted:#8fa699; --danger:#f87171;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;font-weight:700;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  img{display:block}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:40;background:rgba(7,11,9,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .bar{max-width:1200px;margin:0 auto;padding:.9rem 5%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .logo{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:.06em;font-size:.95rem}
+  .logo svg{width:30px;height:30px}
+  .logo b{color:var(--accent)}
+  nav{display:flex;gap:.4rem;align-items:center}
+  .nav-btn{padding:.55rem .9rem;border-radius:999px;color:var(--muted);font-weight:500;font-size:.92rem;transition:.2s}
+  .nav-btn:hover{color:var(--text);background:var(--surface-2)}
+  .cart-btn{display:flex;align-items:center;gap:.5rem;background:var(--accent);color:#03140a;padding:.55rem 1rem;border-radius:999px;font-weight:700;font-size:.92rem;transition:.2s}
+  .cart-btn:hover{background:var(--accent-2)}
+  .cart-btn .count{background:#03140a;color:var(--accent);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.78rem}
+  .cart-btn.bump{animation:bump .4s}
+  @keyframes bump{50%{transform:scale(1.12)}}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1.4rem;border-radius:999px;font-weight:700;transition:.2s}
+  .btn-primary{background:var(--accent);color:#03140a}
+  .btn-primary:hover{background:var(--accent-2)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero::before{content:"";position:absolute;inset:-40% -10% auto;height:120%;background:radial-gradient(ellipse at 30% 20%,rgba(61,220,132,.22),transparent 55%),radial-gradient(ellipse at 85% 10%,rgba(56,189,248,.12),transparent 50%)}
+  .hero-inner{position:relative;max-width:1200px;margin:0 auto;padding:5.5rem 5% 4.5rem;display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:1.2rem}
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--accent)}
+  .hero h1{font-size:clamp(2.4rem,5.5vw,4.2rem);line-height:1.05;margin-bottom:1.2rem}
+  .hero h1 em{font-style:italic;color:var(--accent)}
+  .hero p{color:var(--muted);font-size:1.1rem;max-width:520px;margin-bottom:2rem}
+  .hero-ctas{display:flex;gap:.8rem;flex-wrap:wrap}
+  .perks{display:grid;gap:.8rem}
+  .perk{display:flex;gap:1rem;align-items:center;padding:1rem 1.2rem;background:rgba(14,22,18,.7);border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(6px)}
+  .perk-ico{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);font-size:1.2rem}
+  .perk strong{display:block;font-size:.98rem}
+  .perk span{color:var(--muted);font-size:.86rem}
+
+  /* Layout */
+  .wrap{max-width:1200px;margin:0 auto;padding:3.5rem 5%}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1.8rem;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(1.7rem,3vw,2.3rem)}
+  .sec-head p{color:var(--muted);max-width:640px;margin-top:.4rem}
+
+  /* Steps */
+  .how{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:s}
+  .how div{padding:1.3rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+  .how div::before{counter-increment:s;content:"0" counter(s);font-family:'Fraunces',serif;font-size:1.6rem;color:var(--accent);display:block;margin-bottom:.4rem}
+  .how strong{display:block;margin-bottom:.2rem}
+  .how span{color:var(--muted);font-size:.9rem}
+  .how span b{color:var(--text);font-weight:500}
+
+  /* Cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.4rem}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+  .card.clickable{cursor:pointer}
+  .card.clickable:hover{border-color:rgba(61,220,132,.55);transform:translateY(-4px);box-shadow:0 18px 40px -20px rgba(61,220,132,.35)}
+  .card.clickable:hover .ph img{transform:scale(1.05)}
+  .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233ddc84' stroke-width='1' stroke-linecap='round' opacity='.45'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/%3E%3Cpath d='M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'/%3E%3C/svg%3E") center/64px no-repeat,
+      radial-gradient(circle at 30% 30%,#173a28,#0b1410 70%)}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .ph .tag{position:absolute;top:.8rem;left:.8rem;z-index:1;background:rgba(7,11,9,.8);backdrop-filter:blur(6px);border:1px solid var(--line);padding:.3rem .65rem;border-radius:999px;font-size:.76rem;font-weight:700;color:var(--accent-2)}
+  .card-body{padding:1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+  .card h3{font-size:1.3rem}
+  .card p{color:var(--muted);font-size:.92rem;flex:1}
+  .card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:.6rem;gap:.8rem}
+  .price{font-family:'Fraunces',serif;font-size:1.5rem;color:var(--text)}
+  .price small{font-family:'DM Sans';font-size:.8rem;color:var(--muted);margin-left:.2rem}
+  .arrow{color:var(--accent);font-weight:700;font-size:.92rem}
+  .card.sold .ph img{filter:grayscale(1) brightness(.55)}
+  .card.sold .tag{color:var(--danger)}
+
+  .crumbs{display:flex;gap:.5rem;flex-wrap:wrap;color:var(--muted);font-size:.9rem;margin-bottom:1.4rem}
+  .crumbs a:hover{color:var(--accent)}
+  .crumbs span{opacity:.5}
+  .page-title{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.1;margin-bottom:.8rem}
+  .page-desc{color:var(--muted);font-size:1.05rem;max-width:720px;margin-bottom:2.2rem;padding-left:1rem;border-left:2px solid var(--accent)}
+  .empty{padding:3rem;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius)}
+
+  /* Drawer */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.3s;z-index:60}
+  .overlay.show{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:var(--surface);border-left:1px solid var(--line);z-index:70;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+  .drawer.open{transform:none}
+  .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.4rem;border-bottom:1px solid var(--line)}
+  .drawer-head h2{font-size:1.4rem}
+  .x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+  .x:hover{border-color:var(--accent)}
+  .drawer-body{padding:1.4rem;overflow-y:auto;flex:1}
+  .line{display:flex;gap:.9rem;align-items:center;padding:.8rem 0;border-bottom:1px solid var(--line)}
+  .line .ph{width:64px;aspect-ratio:1;border-radius:10px;flex:none;background-size:28px,cover}
+  .line-info{flex:1;min-width:0}
+  .line-info strong{display:block;font-size:.95rem}
+  .line-info span{color:var(--muted);font-size:.85rem}
+  .rm{color:var(--muted);font-size:.82rem;text-decoration:underline}
+  .rm:hover{color:var(--danger)}
+  .opts{display:grid;gap:.6rem;margin:1.3rem 0 .6rem}
+  .opt{display:flex;gap:.8rem;align-items:center;padding:.9rem 1rem;border:1px solid var(--line);border-radius:12px;cursor:pointer;transition:.2s}
+  .opt:has(input:checked){border-color:var(--accent);background:rgba(61,220,132,.06)}
+  .opt input{accent-color:var(--accent);width:18px;height:18px}
+  .opt div{flex:1}
+  .opt small{display:block;color:var(--muted);font-size:.82rem}
+  .note{font-size:.84rem;color:var(--muted);margin-bottom:1rem}
+  .totals{padding:1rem 0;border-top:1px solid var(--line);margin-top:.6rem}
+  .totals div{display:flex;justify-content:space-between;color:var(--muted);font-size:.92rem;margin-bottom:.3rem}
+  .totals .grand{color:var(--text);font-size:1.25rem;font-weight:700;margin-top:.4rem}
+  .field{margin-bottom:.9rem}
+  .field label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.35rem}
+  .field input{width:100%;padding:.8rem .9rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+  .field input:focus{outline:none;border-color:var(--accent)}
+  .waitlist{display:flex;justify-content:space-between;align-items:center;gap:1.2rem;flex-wrap:wrap;padding:1.4rem 1.6rem;margin-bottom:2rem;border:1px solid rgba(61,220,132,.4);border-radius:var(--radius);background:linear-gradient(135deg,rgba(61,220,132,.08),transparent)}
+  .waitlist-text strong{display:block;font-size:1.1rem;margin-bottom:.2rem}
+  .waitlist-text span{color:var(--muted);font-size:.93rem}
+  .waitlist-form{display:flex;gap:.5rem;flex:1;min-width:280px;max-width:440px}
+  .waitlist-form input{flex:1;min-width:0;padding:.8rem .9rem;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+  .waitlist-form input:focus{outline:none;border-color:var(--accent)}
+  .delivery-box{border:1px solid rgba(61,220,132,.4);background:rgba(61,220,132,.05);border-radius:12px;padding:1rem 1rem .2rem;margin-bottom:1rem}
+  .delivery-box>strong{display:block;margin-bottom:.8rem}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+
+  .success{text-align:center;padding:1rem 0}
+  .success .check{width:64px;height:64px;border-radius:50%;background:rgba(61,220,132,.12);color:var(--accent);display:grid;place-items:center;font-size:1.8rem;margin:0 auto 1rem}
+  .order-code{font-family:'Fraunces',serif;font-size:2.2rem;color:var(--accent);margin:.4rem 0 .8rem;letter-spacing:.04em}
+  .next{text-align:left;margin:1.5rem 0;display:grid;gap:.6rem}
+  .next div{display:flex;gap:.7rem;font-size:.9rem;color:var(--muted)}
+  .next b{color:var(--accent)}
+
+  /* Tracker */
+  .modal{position:fixed;inset:0;display:none;place-items:center;z-index:80;padding:1rem;background:rgba(0,0,0,.7)}
+  .modal.show{display:grid}
+  .modal-box{width:100%;max-width:520px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.6rem}
+  .track-row{display:flex;gap:.5rem;margin-top:1rem}
+  .track-row input{flex:1;padding:.8rem .9rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;text-transform:uppercase}
+  .timeline{margin-top:1.4rem;display:grid;gap:0}
+  .tl{display:flex;gap:1rem;position:relative;padding-bottom:1.2rem}
+  .tl:last-child{padding-bottom:0}
+  .tl::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--line)}
+  .tl:last-child::before{display:none}
+  .tl.done::before{background:var(--accent)}
+  .dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:.8rem;background:var(--bg);position:relative;z-index:1}
+  .tl.done .dot{background:var(--accent);border-color:var(--accent);color:#03140a;font-weight:700}
+  .tl.current .dot{box-shadow:0 0 0 5px rgba(61,220,132,.2)}
+  .tl strong{display:block;font-size:.95rem}
+  .tl span{font-size:.84rem;color:var(--muted)}
+  .tl:not(.done) strong{color:var(--muted)}
+
+  .toast{position:fixed;bottom:1.5rem;left:50%;transform:translate(-50%,200px);visibility:hidden;background:var(--surface-2);border:1px solid var(--accent);padding:.8rem 1.2rem;border-radius:999px;z-index:90;transition:.35s;font-size:.92rem;font-weight:500}
+  .toast.show{transform:translate(-50%,0);visibility:visible}
+
+  .about{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2.5rem;border-bottom:1px solid var(--line);padding-top:4.5rem;padding-bottom:4.5rem}
+  .about-text{max-width:680px}
+  .about h2{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.1;margin-bottom:1.4rem}
+  .about p{color:var(--muted);margin-bottom:1rem;font-size:1.05rem}
+  .about p a{color:var(--accent);font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:1.6rem}
+  .chips span{padding:.4rem .9rem;border:1px solid var(--line);border-radius:999px;font-size:.85rem;color:var(--accent-2)}
+  .about-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;width:100%}
+  .about-photos .ph{border-radius:var(--radius)}
+  @media (max-width:640px){.about-photos{grid-template-columns:1fr}}
+  .bar,nav{flex-wrap:wrap}
+  .dropdown{position:relative}
+  .menu{position:absolute;top:calc(100% + .4rem);right:0;min-width:230px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.4rem;display:none;box-shadow:0 18px 40px -12px rgba(0,0,0,.7);z-index:50}
+  .menu.open{display:grid}
+  .menu button{text-align:left;padding:.7rem .9rem;border-radius:8px;font-size:.92rem;color:var(--muted)}
+  .menu button:hover{background:var(--surface-2);color:var(--text)}
+  .process{max-width:720px}
+  .how .no-num::before{display:none}
+  .usages{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:1000px){.usages{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.usages{grid-template-columns:1fr}}
+  .epi-h2{font-size:clamp(1.5rem,3vw,2rem);margin:2.5rem 0 1.2rem}
+  .anatomy{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+  .anatomy-img{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;padding:1rem}
+  .anatomy-img img{width:100%;height:auto;border-radius:10px}
+  .schema{width:100%;height:auto}
+  .anatomy-parts{display:grid;gap:.8rem}
+  .part{padding:1rem 1.2rem;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  .part strong{display:block;color:var(--accent);margin-bottom:.2rem}
+  .part span{color:var(--muted);font-size:.93rem}
+  .callout{padding:1rem 1.2rem;border-radius:12px;background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.35);font-size:.93rem;color:var(--muted)}
+  .callout b{color:var(--danger)}
+  .epi-cards{grid-template-columns:repeat(2,1fr)}
+  .tiktok-box{margin-top:2.5rem;padding:1.8rem;border-radius:var(--radius);border:1px solid rgba(61,220,132,.4);background:linear-gradient(135deg,rgba(61,220,132,.1),transparent);display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
+  .tiktok-box h3{font-size:1.4rem;margin-bottom:.3rem}
+  .tiktok-box p{color:var(--muted);max-width:560px}
+  @media (max-width:860px){.anatomy,.epi-cards{grid-template-columns:1fr}}
+  footer{border-top:1px solid var(--line);margin-top:2rem}
+  .foot{max-width:1200px;margin:0 auto;padding:2.5rem 5%;display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+  .foot a:hover{color:var(--accent)}
+
+  .fade{animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}}
+
+  @media (max-width:860px){
+    .hero-inner{grid-template-columns:1fr;padding-top:3.5rem}
+    .how{grid-template-columns:1fr 1fr}
+    .nav-btn.hide-sm{display:none}
+  }
+  @media (max-width:480px){.how{grid-template-columns:1fr}.logo span.full{display:none}}
+</style>
 </head>
 <body>
 
 <header>
-  <a href="#" class="brand" onclick="goHome(); return false;">THE <span>EPIPHYTE</span> EXPERT</a>
-  <nav>
-    <button onclick="goHome()" id="nav-shop">Boutique</button>
-    <button onclick="openTracker()" id="nav-track">Suivi commande</button>
-    <button onclick="openCart()" class="btn-primary" id="nav-cart">Panier (0)</button>
-    <button onclick="toggleLang()" id="lang-btn">EN</button>
-  </nav>
+  <div class="bar">
+    <a href="#" class="logo" onclick="go('home');return false;">
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="#3ddc84" stroke-opacity=".35"/><path d="M16 25c0-6 1-10 7-15-7 0-11 4-11 9 0 2 1.5 4 4 6Z" fill="#3ddc84"/><path d="M16 25c0-4-1-7-5-9" stroke="#3ddc84" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span class="full">THE <b>EPIPHYTE</b> EXPERT</span>
+    </a>
+    <nav>
+      <button class="nav-btn" onclick="go('boutique')" data-t="shop"></button>
+      <button class="nav-btn" onclick="go('epiphyte')" data-t="epi"></button>
+      <div class="dropdown">
+        <button class="nav-btn" onclick="toggleMenu(event)"><span data-t="infos"></span> ▾</button>
+        <div class="menu" id="info-menu">
+          <button onclick="closeMenu();openTracker()" data-t="track"></button>
+          <button onclick="closeMenu();go('fonctionnement')" data-t="howWorks"></button>
+        </div>
+      </div>
+      <button class="nav-btn" onclick="toggleLang()" id="lang-btn">EN</button>
+      <button class="cart-btn" id="cart-btn" onclick="openCart()"><span data-t="cart"></span><span class="count" id="cart-count">0</span></button>
+    </nav>
+  </div>
 </header>
 
 <main id="app"></main>
 
-<div class="modal-bg" id="cart-modal">
-  <div class="modal">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-      <h2 id="cart-title">Votre Panier</h2>
-      <button onclick="closeModal('cart-modal')">✕</button>
-    </div>
-    <div id="cart-items"></div>
-    <div id="checkout-section" style="margin-top:1rem;">
-      <div class="form-group">
-        <label id="lbl-delivery">Mode de réception</label>
-        <select id="delivery-mode" onchange="renderCart()">
-          <option value="pickup">Ramassage gratuit — Code postal H3S 2H8</option>
-          <option value="delivery">Livraison Montréal (+ 20.00 $)</option>
-        </select>
-      </div>
-      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;" id="pickup-note">
-        * L'adresse exacte à H3S 2H8 vous sera envoyée par courriel dès la confirmation de votre commande. Paiement par virement Interac après confirmation.
-      </p>
-      <div style="font-size:1.2rem; font-weight:700; margin-bottom:1rem;" id="cart-total">Total : 0 $</div>
-
-      <form action="https://formsubmit.co/theepiphytexpert@gmail.com" method="POST" onsubmit="prepareOrder(event)">
-        <input type="hidden" name="_subject" id="mail-subject" value="Nouvelle commande - The Epiphyte Expert">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="Numero_Commande" id="mail-order-id">
-        <input type="hidden" name="Plantes_Commandees" id="mail-items">
-        <input type="hidden" name="Mode_Reception" id="mail-delivery">
-        <input type="hidden" name="Total_CAD" id="mail-total">
-
-        <div class="form-group">
-          <label id="lbl-name">Votre nom complet *</label>
-          <input type="text" name="Nom_Client" required placeholder="Ex: Alex Tremblay">
-        </div>
-        <div class="form-group">
-          <label id="lbl-email">Votre courriel (pour recevoir la confirmation et les infos Interac) *</label>
-          <input type="email" name="Email_Client" required placeholder="exemple@courriel.com">
-        </div>
-        <div class="form-group">
-          <label id="lbl-phone">Téléphone / TikTok (optionnel)</label>
-          <input type="text" name="Contact_Secondaire" placeholder="514-000-0000 ou @pseudo">
-        </div>
-        <div class="form-group" id="address-group" style="display:none;">
-          <label id="lbl-address">Adresse de livraison à Montréal *</label>
-          <input type="text" name="Adresse_Montreal" id="input-address" placeholder="Numéro, rue, appartement, code postal">
-        </div>
-        <button type="submit" class="btn-primary" style="width:100%; padding:0.8rem;" id="btn-submit-order">
-          Envoyer la demande de commande
-        </button>
-      </form>
-    </div>
+<footer>
+  <div class="foot">
+    <div><strong style="color:var(--text)">The Epiphyte Expert</strong><br>Montréal · H3S 2H8</div>
+    <div><a href="https://www.tiktok.com/@theepiphytexpert" target="_blank" rel="noopener">TikTok @theepiphytexpert</a></div>
+    <div data-t="footPay"></div>
   </div>
-</div>
+</footer>
 
-<div class="modal-bg" id="track-modal">
-  <div class="modal">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-      <h2 id="track-title">Suivi de commande</h2>
-      <button onclick="closeModal('track-modal')">✕</button>
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="Panier">
+  <div class="drawer-head"><h2 data-t="yourCart"></h2><button class="x" onclick="closeCart()">✕</button></div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+
+<div class="modal" id="track-modal" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 class="serif" style="font-size:1.5rem" data-t="track"></h2>
+      <button class="x" onclick="document.getElementById('track-modal').classList.remove('show')">✕</button>
     </div>
-    <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1rem;" id="track-desc">
-      Entrez votre numéro de commande (ex: TEE-1042) pour vérifier l'état de votre paiement Interac et de votre préparation.
-    </p>
-    <div style="display:flex; gap:0.5rem;">
-      <input type="text" id="track-input" placeholder="TEE-XXXX" style="flex:1; padding:0.65rem; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text);">
-      <button class="btn-primary" onclick="checkOrderStatus()" id="btn-check">Vérifier</button>
+    <p style="color:var(--muted);font-size:.92rem;margin-top:.5rem" data-t="trackDesc"></p>
+    <div class="track-row">
+      <input id="track-input" placeholder="TEE-00000" onkeydown="if(event.key==='Enter')checkOrder()">
+      <button class="btn btn-primary" onclick="checkOrder()" data-t="check"></button>
     </div>
     <div id="track-result"></div>
   </div>
 </div>
 
-<footer>
-  <p><strong>The Epiphyte Expert</strong> — Montréal (H3S 2H8) • TikTok: @theepiphytexpert</p>
-</footer>
+<div class="toast" id="toast"></div>
+
 <script>
-  let lang = 'fr';
-  let cart = [];
+/* =========================================================
+   ⚙️ CONFIGURATION — c'est la seule partie à modifier
+   ========================================================= */
+const EMAIL = "theepiphytexpert@gmail.com";
+const FRAIS_LIVRAISON = 20;
 
-  const COMMANDES_STATUTS = {
-    "TEE-1001": { status: "preparation", client: "Exemple Client" }
-  };
+/* Section « Le projet » (au-dessus des collections).
+   photos : mets tes photos de bacs, ex. "images/bac-1.jpg". Tu peux en mettre 1, 2, 3 ou plus. */
+const PROJET = {
+  photos: ["", "", ""],
+  titre: { fr:"Cultivé par passion, à Montréal", en:"Grown out of passion, in Montreal" },
+  texte: {
+    fr:["Toutes les plantes que vous voyez sur ce site poussent chez moi. Je les cultive, je les observe et je les photographie une par une avant de les proposer.",
+        "Je préfère la qualité à la quantité : peu de plantes, mais chacune choisie avec soin. Quand un spécimen est vendu, le suivant prend le temps qu'il faut pour pousser.",
+        "Suivez l'évolution sur TikTok : <a href='https://www.tiktok.com/@theepiphytexpert' target='_blank'>@theepiphytexpert</a>"],
+    en:["Every plant you see on this site grows at my place. I grow them, watch them and photograph them one by one before listing them.",
+        "I'd rather have quality than quantity: just a few plants, each one picked with care. When a specimen sells, the next one takes the time it needs to grow.",
+        "Follow along on TikTok: <a href='https://www.tiktok.com/@theepiphytexpert' target='_blank'>@theepiphytexpert</a>"]
+  },
+  points: {
+    fr:["Quantités limitées","Spécimens uniques","Cultivé à Montréal"],
+    en:["Limited quantities","Unique specimens","Grown in Montreal"]
+  }
+};
 
-  const CATALOG = [
-    {
-      id: "bucephalandra",
-      name: { fr: "Bucephalandra", en: "Bucephalandra" },
-      desc: {
-        fr: "Plantes épiphytes rares originaires de Bornéo, appréciées pour leurs reflets métalliques et leur croissance lente.",
-        en: "Rare epiphytic plants native to Borneo, prized for their metallic sheen and slow growth."
-      },
-      image: "https://unsplash.com",
-      varieties: [
-        {
-          id: "buce-brownie",
-          name: { fr: "Bucephalandra Brownie Ghost", en: "Bucephalandra Brownie Ghost" },
-          desc: {
-            fr: "Variété très recherchée aux feuilles sombres tirant vers le bleu-violet sous un bon éclairage.",
-            en: "Highly sought-after variety with dark leaves shifting toward blue-purple under good lighting."
-          },
-          image: "https://unsplash.com",
-          plants: [
-            {
-              id: "BG-01",
-              name: { fr: "Spécimen #BG-01 (Rhizome 5 feuilles)", en: "Specimen #BG-01 (5-leaf rhizome)" },
-              desc: { fr: "Plante exacte sur la photo, saine et sans algues.", en: "Exact plant pictured, healthy and algae-free." },
-              price: 25,
-              image: "https://unsplash.com"
-            },
-            {
-              id: "BG-02",
-              name: { fr: "Spécimen #BG-02 (Touffe dense)", en: "Specimen #BG-02 (Dense clump)" },
-              desc: { fr: "Plante exacte sur la photo, prête à fixer sur roche ou racine.", en: "Exact plant pictured, ready to attach to rock or driftwood." },
-              price: 35,
-              image: "https://unsplash.com"
-            }
-          ]
-        },
-        {
-          id: "buce-kedagang",
-          name: { fr: "Bucephalandra Kedagang", en: "Bucephalandra Kedagang" },
-          desc: {
-            fr: "Feuilles allongées vert foncé parsemées de petits points argentés.",
-            en: "Elongated dark green leaves speckled with tiny silver dots."
-          },
-          image: "https://unsplash.com",
-          plants: [
-            {
-              id: "KD-01",
-              name: { fr: "Spécimen #KD-01", en: "Specimen #KD-01" },
-              desc: { fr: "Plante exacte en photo, acclimatée en aquarium.", en: "Exact plant shown, aquarium acclimated." },
-              price: 18,
-              image: "https://unsplash.com"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      id: "fougeres",
-      name: { fr: "Fougères (Microsorum)", en: "Ferns (Microsorum)" },
-      desc: {
-        fr: "Fougères aquatiques robustes et faciles d'entretien, idéales pour structurer l'arrière-plan ou le milieu d'aquarium.",
-        en: "Hardy, easy-care aquatic ferns ideal for structuring the midground or background of your aquascape."
-      },
-      image: "https://unsplash.com",
-      varieties: [
-        {
-          id: "java-trident",
-          name: { fr: "Microsorum Pteropus Trident", en: "Microsorum Pteropus Trident" },
-          desc: {
-            fr: "Fougère de Java aux feuilles fines divisées en plusieurs lobes élégants.",
-            en: "Java fern with narrow leaves divided into multiple elegant lobes."
-          },
-          image: "https://unsplash.com",
-          plants: [
-            {
-              id: "TR-01",
-              name: { fr: "Portion Trident #TR-01", en: "Trident Portion #TR-01" },
-              desc: { fr: "Plante exacte sur la photo, beau système racinaire.", en: "Exact plant in photo, strong root system." },
-              price: 15,
-              image: "https://unsplash.com"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      id: "anubias",
-      name: { fr: "Anubias", en: "Anubias" },
-      desc: {
-        fr: "Plantes épiphytes ultra-résistantes aux feuilles épaisses, parfaites pour tous les niveaux d'éclairage.",
-        en: "Ultra-hardy epiphytic plants with thick leaves, perfect for any lighting level."
-      },
-      image: "https://unsplash.com",
-      varieties: [
-        {
-          id: "anubias-petite",
-          name: { fr: "Anubias Barteri var. Nana Petite", en: "Anubias Barteri var. Nana Petite" },
-          desc: {
-            fr: "La plus petite des Anubias, idéale pour créer des détails précis sur les racines et pierres.",
-            en: "The smallest of the Anubias, ideal for creating fine details on driftwood and stones."
-          },
-          image: "https://unsplash.com",
-          plants: [
-            {
-              id: "AP-01",
-              name: { fr: "Anubias Petite #AP-01", en: "Anubias Petite #AP-01" },
-              desc: { fr: "Plante exacte sur la photo, croissance compacte.", en: "Exact plant in photo, compact growth." },
-              price: 14,
-              image: "https://unsplash.com"
-            }
-          ]
-        }
-      ]
-    }
-  ];
+/* Statuts des commandes. Après avoir accepté l'Interac, ajoute/modifie la ligne et remets le fichier en ligne.
+   Valeurs possibles : "recue" | "interac" | "preparation" | "prete"                                     */
+const COMMANDES = {
+  "TEE-10001": "interac",
+};
 
-  function goHome() {
-    const app = document.getElementById('app');
-    app.innerHTML = `
-      <section class="hero">
-        <h1>THE <span style="color:var(--accent)">EPIPHYTE</span> EXPERT</h1>
-        <p>${lang === 'fr'
-          ? 'Plantes aquatiques et épiphytes sélectionnées à Montréal. Choisissez votre catégorie, explorez les variétés et réservez la plante exacte en photo.'
-          : 'Curated aquatic & epiphytic plants in Montreal. Choose your category, explore varieties, and reserve the exact plant pictured.'}</p>
-      </section>
-      <div class="container">
-        <h2>${lang === 'fr' ? 'Nos Collections' : 'Our Collections'}</h2>
-        <div class="grid">
-          ${CATALOG.map(cat => `
-            <div class="card" style="cursor:pointer;" onclick="openCategory('${cat.id}')">
-              <img src="${cat.image}" alt="${cat.name[lang]}">
-              <div class="card-body">
-                <div>
-                  <h3>${cat.name[lang]}</h3>
-                  <p>${cat.desc[lang]}</p>
-                </div>
-                <button class="btn-primary">${lang === 'fr' ? 'Voir les variétés →' : 'View varieties →'}</button>
-              </div>
-            </div>
-          `).join('')}
-        </div>
+/* Catalogue. Mets "vendu: true" sur une plante vendue (elle reste visible mais grisée).
+   image : chemin vers ta photo, ex. "images/bg-01.jpg" (laisse "" pour l'icône par défaut). */
+const CATALOG = [
+  {
+    id:"bucephalandra", image:"",
+    name:{fr:"Bucephalandra",en:"Bucephalandra"},
+    desc:{fr:"Plantes épiphytes rares originaires de Bornéo, appréciées pour leurs reflets métalliques et leur croissance lente.",
+          en:"Rare epiphytic plants native to Borneo, prized for their metallic sheen and slow growth."},
+    varieties:[
+      { id:"kedagang", image:"",
+        name:{fr:"Kedagang",en:"Kedagang"},
+        desc:{fr:"Feuilles allongées vert foncé parsemées de petits points argentés.",
+              en:"Elongated dark green leaves speckled with tiny silver dots."},
+        plants:[
+          /* EXEMPLE de plante — copie ce bloc pour chaque spécimen */
+          {id:"KD-01", price:18, image:"", vendu:false,
+           name:{fr:"Spécimen KD-01",en:"Specimen KD-01"},
+           desc:{fr:"Acclimatée en aquarium.",en:"Aquarium acclimated."}}
+        ]},
+      { id:"green-wavy", image:"", plants:[],
+        name:{fr:"Green Wavy",en:"Green Wavy"},
+        desc:{fr:"Feuilles vert vif aux bords ondulés, qui donnent du mouvement sur une roche ou une racine.",
+              en:"Bright green leaves with wavy edges that add movement on rock or driftwood."}},
+      { id:"theia", image:"", plants:[],
+        name:{fr:"Theia",en:"Theia"},
+        desc:{fr:"Petites feuilles fines aux reflets bleutés à verts selon l'éclairage, port compact.",
+              en:"Small slender leaves with blue to green sheen depending on light, compact growth."}},
+      { id:"brownie-blue", image:"", plants:[],
+        name:{fr:"Brownie Blue",en:"Brownie Blue"},
+        desc:{fr:"Feuilles sombres aux reflets bleu métallique, très prisées pour le contraste.",
+              en:"Dark leaves with a metallic blue sheen, prized for contrast."}},
+      { id:"brownie-neo", image:"", plants:[],
+        name:{fr:"Brownie Neo",en:"Brownie Neo"},
+        desc:{fr:"Feuilles sombres brun-vert, petites et denses, idéale pour les détails.",
+              en:"Small, dense dark brown-green leaves, ideal for detail work."}},
+      { id:"pink-malawi", image:"", plants:[],
+        name:{fr:"Pink Malawi",en:"Pink Malawi"},
+        desc:{fr:"Nouvelles pousses aux teintes rosées qui foncent en vieillissant.",
+              en:"New growth in pinkish tones that darken as leaves mature."}},
+      { id:"needle-leaf", image:"", plants:[],
+        name:{fr:"Needle Leaf",en:"Needle Leaf"},
+        desc:{fr:"Feuilles très étroites en forme d'aiguille, silhouette fine et élégante.",
+              en:"Very narrow needle-shaped leaves for a fine, elegant silhouette."}}
+    ]
+  },
+  {
+    id:"anubias", image:"",
+    name:{fr:"Anubias",en:"Anubias"},
+    desc:{fr:"Épiphytes ultra-résistantes aux feuilles épaisses, parfaites pour tous les niveaux d'éclairage.",
+          en:"Ultra-hardy epiphytes with thick leaves, perfect for any lighting level."},
+    varieties:[
+      { id:"pinto", image:"", plants:[],
+        name:{fr:"Pinto",en:"Pinto"},
+        desc:{fr:"Feuilles marbrées de blanc et de vert, chaque plant est unique. Croissance très lente, variété de collection.",
+              en:"White and green marbled leaves, every plant is unique. Very slow growing collector's variety."}},
+      { id:"varking", image:"", plants:[],
+        name:{fr:"Varking",en:"Varking"},
+        desc:{fr:"Variété compacte au feuillage dense et texturé, facile à fixer sur racine ou pierre.",
+              en:"Compact variety with dense, textured foliage, easy to attach to wood or stone."}},
+      { id:"verte-jade", image:"", plants:[],
+        name:{fr:"Verte Jade",en:"Jade Green"},
+        desc:{fr:"Feuillage vert jade lumineux et port compact, très résistante.",
+              en:"Bright jade-green foliage and compact habit, very hardy."}},
+      { id:"nana-mini", image:"", plants:[],
+        name:{fr:"Nana Mini",en:"Nana Mini"},
+        desc:{fr:"Une des plus petites Anubias, feuilles minuscules idéales pour les nano-aquariums et les détails.",
+              en:"One of the smallest Anubias, tiny leaves ideal for nano tanks and fine details."}},
+      { id:"jalapeno", image:"", plants:[],
+        name:{fr:"Jalapeño",en:"Jalapeño"},
+        desc:{fr:"Feuilles épaisses et allongées au relief marqué, variété originale et robuste.",
+              en:"Thick, elongated leaves with strong texture, an unusual and hardy variety."}},
+      { id:"feuille-ronde", image:"", plants:[],
+        name:{fr:"Feuille ronde",en:"Round Leaf"},
+        desc:{fr:"Feuilles arrondies en forme de pièce, port compact et régulier.",
+              en:"Coin-shaped rounded leaves with a compact, tidy habit."}},
+      { id:"doree", image:"", plants:[],
+        name:{fr:"Dorée",en:"Golden"},
+        desc:{fr:"Feuilles jaune doré à vert lime, superbe contraste avec les plantes foncées.",
+              en:"Golden-yellow to lime leaves, a striking contrast with darker plants."}}
+    ]
+  },
+  {
+    id:"fougeres", image:"",
+    name:{fr:"Fougères",en:"Ferns"},
+    desc:{fr:"Fougères aquatiques épiphytes à fixer sur roche ou racine, pour donner du volume et de la légèreté.",
+          en:"Epiphytic aquatic ferns to attach to rock or driftwood, adding volume and lightness."},
+    varieties:[
+      { id:"bolbitis", image:"", plants:[],
+        name:{fr:"Bolbitis heudelotii",en:"Bolbitis heudelotii"},
+        desc:{fr:"Fougère africaine aux grandes frondes très découpées et translucides. Apprécie le courant.",
+              en:"African fern with large, finely divided translucent fronds. Likes water flow."}},
+      { id:"bolbitis-difformis", image:"", plants:[],
+        name:{fr:"Bolbitis difformis",en:"Bolbitis difformis"},
+        desc:{fr:"Version naine aux frondes fines et frisées, parfaite pour les petits aquariums.",
+              en:"Dwarf form with fine, curly fronds, perfect for smaller tanks."}}
+    ]
+  },
+  {
+    id:"autres", image:"", accueil:false,   /* accueil:false = visible seulement dans Boutique */
+    name:{fr:"Autres plantes",en:"Other plants"},
+    desc:{fr:"Plantes de sol et plantes flottantes pour compléter votre aquarium.",
+          en:"Rooted and floating plants to complete your aquarium."},
+    varieties:[
+      { id:"crypto-flamingo", image:"", plants:[],
+        name:{fr:"Cryptocoryne Flamingo",en:"Cryptocoryne Flamingo"},
+        desc:{fr:"Cryptocoryne aux feuilles roses, rare et recherchée. Croissance lente, préfère un bon éclairage.",
+              en:"Rare, sought-after Cryptocoryne with pink leaves. Slow growing, prefers good lighting."}},
+      { id:"hydrocotyle", image:"", plants:[],
+        name:{fr:"Hydrocotyle feuille ronde",en:"Round-leaf Hydrocotyle"},
+        desc:{fr:"Petites feuilles rondes vert clair sur de longues tiges, se plante au sol ou se laisse flotter.",
+              en:"Small round light-green leaves on long stems, can be planted or left floating."}},
+      { id:"spirodela", image:"", plants:[],
+        name:{fr:"Lentille d'eau géante (Spirodela polyrhiza)",en:"Giant duckweed (Spirodela polyrhiza)"},
+        desc:{fr:"Plante flottante plus grande que la lentille d'eau classique, au dessous rouge-violet. Donne de l'ombre et absorbe les nitrates.",
+              en:"Floating plant larger than common duckweed, with a red-purple underside. Provides shade and absorbs nitrates."}}
+    ]
+  }
+];
+
+/* Section « Que faire avec ces plantes ? » (en bas de l'accueil). image : "images/xxx.jpg" ou "" */
+const USAGES = {
+  titre:{fr:"Que faire avec ces plantes ?",en:"What can you do with these plants?"},
+  intro:{fr:"Les épiphytes s'adaptent à presque tous les projets. Quelques idées :",en:"Epiphytes fit almost any project. A few ideas:"},
+  idees:[
+    {image:"", titre:{fr:"Aquascape",en:"Aquascape"},
+     texte:{fr:"Fixées sur une racine ou une roche, elles donnent tout de suite un aspect naturel et mature à l'aquarium.",
+            en:"Attached to driftwood or rock, they instantly give your tank a natural, mature look."}},
+    {image:"", titre:{fr:"Bac à crevettes",en:"Shrimp tank"},
+     texte:{fr:"Leurs feuilles servent d'abri et de surface où se forme le biofilm que les crevettes broutent.",
+            en:"Their leaves provide shelter and a surface for the biofilm shrimp graze on."}},
+    {image:"", titre:{fr:"Paludarium / terrarium",en:"Paludarium / terrarium"},
+     texte:{fr:"Cultivées hors de l'eau dans une humidité élevée, elles poussent sur les branches et les parois.",
+            en:"Grown out of water in high humidity, they thrive on branches and backgrounds."}},
+    {image:"", titre:{fr:"Vase ou bocal déco",en:"Decor vase or jar"},
+     texte:{fr:"Une plante fixée sur une pierre dans un vase : une déco vivante, simple et peu exigeante.",
+            en:"A plant attached to a stone in a vase: simple, low-maintenance living decor."}}
+  ]
+};
+
+/* Page « Qu'est-ce qu'une épiphyte ? ».
+   image : ta photo avec le rhizome fléché, ex. "images/rhizome.jpg". Laisse "" pour afficher le schéma dessiné. */
+/* Page « Comment ça fonctionne » (menu Infos en haut). Modifie les textes librement. */
+const FONCTIONNEMENT = {
+  fr:{
+    titre:"Comment ça fonctionne",
+    intro:"The Epiphyte Expert est un petit projet géré par une seule personne. Pour l'instant, tout se fait à la main. Voici comment se passe une commande, le temps que le projet grandisse.",
+    etapes:[
+      ["Vous envoyez votre commande","Choisissez vos plantes, ouvrez le panier, choisissez ramassage ou livraison et envoyez la commande. Aucun paiement sur le site."],
+      ["Je vous confirme par courriel","Je vérifie la disponibilité et vous envoie un courriel de confirmation avec l'adresse courriel, la question et le mot de passe pour l'Interac."],
+      ["Vous faites l'Interac","Dès que j'accepte le virement, je mets à jour le suivi de commande : « Paiement accepté »."],
+      ["Ramassage ou livraison","Ramassage : un 2ᵉ courriel vous donne l'adresse (H3S 2H8). Livraison à Montréal : dans un délai de 7 jours maximum à compter de l'acceptation de l'Interac."]
+    ],
+    bonTitre:"Bon à savoir",
+    bon:[
+      ["Mise à jour manuelle","Le suivi est mis à jour à la main : il peut y avoir un petit délai entre l'acceptation de l'Interac et l'affichage sur le site."],
+      ["Plante plus disponible ?","Inscrivez-vous à la liste d'attente : un courriel vous sera envoyé dès qu'elle sera de nouveau disponible."],
+      ["Une question ?","Répondez simplement au courriel de confirmation ou écrivez-moi sur TikTok : @theepiphytexpert."],
+      ["Le site va évoluer","Plus de plantes et de nouvelles options arriveront au fil du temps, à mesure que le projet grandit."]
+    ],
+    suiviTitre:"Où en est ma commande ?",
+    suiviTexte:"Entrez le numéro reçu à la fin de votre commande (ex. TEE-12345)."
+  },
+  en:{
+    titre:"How it works",
+    intro:"The Epiphyte Expert is a small project run by one person. For now, everything is done by hand. Here's how an order works while the project grows.",
+    etapes:[
+      ["You send your order","Pick your plants, open the cart, choose pickup or delivery and send the order. No payment on the site."],
+      ["I confirm by email","I check availability and send you a confirmation email with the email address, question and password for the Interac."],
+      ["You send the Interac","As soon as I accept the transfer, I update the order tracking to “Payment accepted”."],
+      ["Pickup or delivery","Pickup: a 2nd email gives you the address (H3S 2H8). Montreal delivery: within 7 days max, starting when the Interac is accepted."]
+    ],
+    bonTitre:"Good to know",
+    bon:[
+      ["Manual updates","Tracking is updated by hand, so there may be a short delay between the Interac being accepted and the site showing it."],
+      ["Plant no longer available?","Join the waiting list: you'll get an email as soon as it's available again."],
+      ["Questions?","Just reply to the confirmation email or message me on TikTok: @theepiphytexpert."],
+      ["The site will grow","More plants and new options will come over time as the project grows."]
+    ],
+    suiviTitre:"Where's my order?",
+    suiviTexte:"Enter the number you got at the end of your order (e.g. TEE-12345)."
+  }
+};
+
+const EPIPHYTE = {
+  image:"",
+  fr:{
+    titre:"Qu'est-ce qu'une plante épiphyte ?",
+    intro:"Une plante épiphyte ne pousse pas dans le sol : elle s'accroche à un support comme une roche ou une racine. Dans la nature, les Bucephalandra et les Anubias poussent sur les pierres et le bois, au bord des rivières, parfois sous l'eau, parfois à l'air libre.",
+    anatomieTitre:"De quoi est-elle composée ?",
+    feuilles:{nom:"Feuilles",texte:"Elles captent la lumière pour nourrir la plante. Chez les épiphytes, elles sont souvent épaisses et poussent lentement."},
+    rhizome:{nom:"Rhizome",texte:"La tige horizontale, le « cœur » de la plante. Les feuilles poussent vers le haut et les racines vers le bas à partir de lui. Il stocke aussi des réserves."},
+    racines:{nom:"Racines",texte:"Elles s'agrippent au support pour tenir la plante en place et absorbent les nutriments présents dans l'eau ou l'air humide."},
+    attention:"<b>Important :</b> ne jamais enterrer le rhizome dans le substrat. Privé de lumière et d'oxygène, il pourrit. On fixe la plante sur un support et on laisse le rhizome à découvert.",
+    comportementTitre:"Comment se comporte-t-elle ?",
+    comportement:[
+      ["Elle aime la stabilité","Plus l'environnement est constant, mieux elle pousse. Les changements brusques la stressent."],
+      ["Dans l'eau","Gardez des paramètres stables : température, pH et dureté sans grandes variations d'un changement d'eau à l'autre."],
+      ["Hors de l'eau","Elle peut vivre émergée si l'humidité reste élevée et constante, par exemple dans un terrarium fermé ou un paludarium."],
+      ["Elle survit dans les deux cas","Elle s'adapte à la vie sous l'eau comme hors de l'eau. Lors d'un passage de l'un à l'autre, elle peut perdre quelques feuilles le temps de s'adapter, puis de nouvelles repoussent."]
+    ],
+    tiktokTitre:"Techniques de culture et collage",
+    tiktokTexte:"Comment cultiver vos épiphytes et comment coller une plante sur une roche ou une racine : tout est expliqué en vidéo sur ma chaîne TikTok."
+  },
+  en:{
+    titre:"What is an epiphytic plant?",
+    intro:"An epiphytic plant doesn't grow in soil: it clings to a surface such as rock or driftwood. In nature, Bucephalandra and Anubias grow on stones and wood along rivers, sometimes underwater, sometimes in open air.",
+    anatomieTitre:"What is it made of?",
+    feuilles:{nom:"Leaves",texte:"They capture light to feed the plant. On epiphytes they are often thick and slow growing."},
+    rhizome:{nom:"Rhizome",texte:"The horizontal stem, the plant's \"heart\". Leaves grow up from it and roots grow down. It also stores reserves."},
+    racines:{nom:"Roots",texte:"They grip the surface to hold the plant in place and absorb nutrients from the water or humid air."},
+    attention:"<b>Important:</b> never bury the rhizome in the substrate. Without light and oxygen it rots. Attach the plant to a surface and keep the rhizome exposed.",
+    comportementTitre:"How does it behave?",
+    comportement:[
+      ["It loves stability","The more constant the environment, the better it grows. Sudden changes stress it."],
+      ["Underwater","Keep parameters stable: temperature, pH and hardness without big swings between water changes."],
+      ["Out of water","It can live emersed as long as humidity stays high and constant, e.g. in a closed terrarium or paludarium."],
+      ["It survives both ways","It adapts to life underwater or out of water. When switching from one to the other it may lose a few leaves while adjusting, then new ones grow back."]
+    ],
+    tiktokTitre:"Growing and attaching techniques",
+    tiktokTexte:"How to grow your epiphytes and how to glue a plant onto rock or driftwood: it's all explained on video on my TikTok channel."
+  }
+};
+/* ========================================================= */
+
+const T = {
+  fr:{shop:"Boutique",track:"Suivi de commande",cart:"Panier",yourCart:"Votre panier",
+      eyebrow:"Montréal · Plantes d'aquarium",heroA:"La plante exacte",heroB:"en photo.",
+      heroP:"Bucephalandra, Anubias et fougères sélectionnées une à une. Vous choisissez le spécimen, vous recevez celui-là.",
+      seeShop:"Voir la boutique",trackShort:"Suivre ma commande",
+      p1:"Ramassage gratuit",p1s:"Code postal H3S 2H8",p2:"Livraison Montréal",p2s:"Forfait 20 $",p3:"Paiement Interac",p3s:"Après confirmation, jamais en ligne",
+      howT:"Comment ça marche",h1:"Choisissez",h1s:"La plante exacte en photo.",h2:"Commandez",h2s:"Aucun paiement sur le site.",
+      h3:"Payez par Interac",h3s:"L'adresse courriel, la question et le mot de passe vous sont envoyés par courriel.",h4:"Ramassage",h4s:"Ou livraison à Montréal (20 $), à choisir lors de la confirmation de la commande.",
+      collections:"Collections",collP:"Chaque spécimen est unique : une photo, une plante.",
+      varieties:"variétés",variety:"variété",from:"dès",explore:"Explorer →",available:"dispo.",see:"Voir les plantes →",
+      home:"Accueil",unique:"Spécimen unique",sold:"Vendu",add:"Ajouter",inCart:"✓ Ajouté",noPlant:"Aucune plante disponible pour le moment. Revenez bientôt !",
+      empty:"Votre panier est vide.",browse:"Parcourir la boutique",remove:"Retirer",
+      pickup:"Ramassage gratuit",pickupS:"Une fois l'Interac accepté, un 2ᵉ courriel vous donne l'adresse de ramassage (H3S 2H8).",
+      delivery:"Livraison à Montréal",deliveryS:"Délai de 7 jours maximum, à compter de l'acceptation de l'Interac.",
+      note:"Aucun paiement maintenant. Après l'envoi, vous recevez un courriel de confirmation avec l'adresse courriel, la question et le mot de passe pour faire l'Interac.",dTitle:"Informations de livraison",addrStreet:"Numéro et rue *",addrApt:"Appartement (optionnel)",addrPostal:"Code postal *",addrPhone:"Téléphone *",addrNotes:"Instructions (code de porte, disponibilités…)",
+      subtotal:"Sous-total",shipping:"Livraison",free:"Gratuit",total:"Total",
+      name:"Nom complet *",email:"Courriel *",phone:"Téléphone ou TikTok (optionnel)",address:"Adresse de livraison à Montréal *",
+      send:"Envoyer ma commande",sending:"Envoi…",
+      okT:"Commande envoyée !",okP:"Votre numéro de commande :",copy:"Copier le numéro",copied:"Numéro copié",
+      n1:"Vous recevez un courriel de confirmation avec l'adresse courriel, la question et le mot de passe pour l'Interac.",n2:"Dès que l'Interac est accepté, le suivi passe à « Paiement accepté ».",n3:"Un 2ᵉ courriel vous donne alors l'adresse de ramassage.",n3d:"Livraison dans un délai de 7 jours maximum, à compter de l'acceptation de l'Interac.",
+      done:"Continuer à magasiner",err:"Erreur d'envoi. Réessayez ou écrivez-nous sur TikTok.",added:"ajoutée au panier",
+      trackDesc:"Entrez le numéro reçu à la commande (ex. TEE-10001).",check:"Vérifier",notFound:"Numéro introuvable. Vérifiez votre courriel de confirmation.",
+      s1:"Commande reçue",s1s:"Nous vérifions la disponibilité.",s2:"Paiement Interac accepté",s2s:"Merci ! Votre paiement est confirmé.",
+      s3:"En préparation",s3s:"Votre plante est préparée avec soin.",s4:"Prête",s4s:"Prête pour le ramassage ou la livraison.",
+      infos:"Infos",wlTitle:"Plus aucune plante disponible pour le moment",wlText:"Laissez votre courriel : vous serez averti dès que de nouvelles plantes seront disponibles.",wlEmail:"Votre courriel",wlBtn:"M'avertir",wlDone:"C'est noté ! Vous recevrez un courriel dès qu'il y en aura de nouveau.",howWorks:"Comment ça fonctionne",epi:"Qu'est-ce qu'une épiphyte ?",shopP:"Toutes nos plantes, classées par catégorie.",footPay:"Paiement par virement Interac uniquement",order:"Commande"},
+  en:{shop:"Shop",track:"Track order",cart:"Cart",yourCart:"Your cart",
+      eyebrow:"Montreal · Aquarium plants",heroA:"The exact plant",heroB:"in the photo.",
+      heroP:"Bucephalandra, Anubias and ferns picked one by one. You choose the specimen, you get that one.",
+      seeShop:"Browse the shop",trackShort:"Track my order",
+      p1:"Free pickup",p1s:"Postal code H3S 2H8",p2:"Montreal delivery",p2s:"Flat $20",p3:"Interac payment",p3s:"After confirmation, never online",
+      howT:"How it works",h1:"Choose",h1s:"The exact plant pictured.",h2:"Order",h2s:"No payment on the site.",
+      h3:"Pay by Interac",h3s:"The email address, question and password are sent to you by email.",h4:"Pickup",h4s:"Or Montreal delivery ($20), chosen when confirming your order.",
+      collections:"Collections",collP:"Every specimen is unique: one photo, one plant.",
+      varieties:"varieties",variety:"variety",from:"from",explore:"Explore →",available:"avail.",see:"See plants →",
+      home:"Home",unique:"Unique specimen",sold:"Sold",add:"Add",inCart:"✓ Added",noPlant:"No plants available right now. Check back soon!",
+      empty:"Your cart is empty.",browse:"Browse the shop",remove:"Remove",
+      pickup:"Free pickup",pickupS:"Once the Interac is accepted, a 2nd email gives you the pickup address (H3S 2H8).",
+      delivery:"Montreal delivery",deliveryS:"Within 7 days max, starting when the Interac is accepted.",
+      note:"No payment now. After sending, you'll get a confirmation email with the email address, question and password for the Interac.",dTitle:"Delivery details",addrStreet:"Street number and name *",addrApt:"Apartment (optional)",addrPostal:"Postal code *",addrPhone:"Phone *",addrNotes:"Instructions (door code, availability…)",
+      subtotal:"Subtotal",shipping:"Delivery",free:"Free",total:"Total",
+      name:"Full name *",email:"Email *",phone:"Phone or TikTok (optional)",address:"Montreal delivery address *",
+      send:"Send my order",sending:"Sending…",
+      okT:"Order sent!",okP:"Your order number:",copy:"Copy number",copied:"Number copied",
+      n1:"You'll receive a confirmation email with the email address, question and password for the Interac.",n2:"Once the Interac is accepted, tracking switches to “Payment accepted”.",n3:"A 2nd email then gives you the pickup address.",n3d:"Delivery within 7 days max, starting when the Interac is accepted.",
+      done:"Keep shopping",err:"Sending failed. Try again or message us on TikTok.",added:"added to cart",
+      trackDesc:"Enter the number you got when ordering (e.g. TEE-10001).",check:"Check",notFound:"Order not found. Check your confirmation email.",
+      s1:"Order received",s1s:"We're checking availability.",s2:"Interac payment accepted",s2s:"Thanks! Your payment is confirmed.",
+      s3:"Preparing",s3s:"Your plant is being carefully prepared.",s4:"Ready",s4s:"Ready for pickup or delivery.",
+      infos:"Info",wlTitle:"No plants available right now",wlText:"Leave your email and you'll be notified as soon as new plants are available.",wlEmail:"Your email",wlBtn:"Notify me",wlDone:"Got it! You'll get an email as soon as more are available.",howWorks:"How it works",epi:"What's an epiphyte?",shopP:"All our plants, sorted by category.",footPay:"Interac e-Transfer payment only",order:"Order"}
+};
+
+let lang = 'fr';
+let view = {name:'home'};
+let cart = load('tee_cart', []);
+let mode = 'pickup';
+let lastOrder = null;
+
+function t(k){ return T[lang][k] || k; }
+function load(k, d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d; }catch{ return d; } }
+function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch{} }
+function money(n){ return lang==='fr' ? `${n} $` : `$${n}`; }
+function photo(src, alt, tag=''){
+  return `<div class="ph">${tag?`<span class="tag">${tag}</span>`:''}${src?`<img src="${src}" alt="${alt}" loading="lazy" onerror="this.remove()">`:''}</div>`;
+}
+function findPlant(id){
+  for(const c of CATALOG) for(const v of c.varieties) for(const p of v.plants) if(p.id===id) return {c,v,p};
+}
+const allPlants = c => c.varieties.flatMap(v=>v.plants);
+const avail = list => list.filter(p=>!p.vendu);
+const minPrice = list => { const a = avail(list); return a.length ? Math.min(...a.map(p=>p.price)) : null; };
+
+/* ---------- Views ---------- */
+const PAGES = ['epiphyte','boutique','fonctionnement'];
+function go(name, a, b){
+  const h = name==='variety' ? `#/${a}/${b}` : name==='category' ? `#/${a}` : PAGES.includes(name) ? `#/${name}` : '#/';
+  if(location.hash===h) route(); else location.hash = h;
+}
+function route(){
+  const [, a, b] = location.hash.replace(/^#/,'').split('/');
+  const c = CATALOG.find(x=>x.id===a), v = c && c.varieties.find(x=>x.id===b);
+  view = PAGES.includes(a) && !b ? {name:a} : v ? {name:'variety', a, b} : c ? {name:'category', a} : {name:'home'};
+  closeCart(); document.getElementById('track-modal').classList.remove('show');
+  render(); window.scrollTo({top:0});
+}
+
+function render(){
+  document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
+  document.documentElement.lang = lang;
+  const app = document.getElementById('app');
+  if(view.name==='category') app.innerHTML = categoryView(view.a);
+  else if(view.name==='variety') app.innerHTML = varietyView(view.a, view.b);
+  else if(view.name==='epiphyte') app.innerHTML = epiphyteView();
+  else if(view.name==='boutique') app.innerHTML = shopView();
+  else if(view.name==='fonctionnement') app.innerHTML = fonctionnementView();
+  else app.innerHTML = homeView();
+  app.firstElementChild?.classList.add('fade');
+  updateCount();
+}
+
+function homeView(){
+  return `<div>
+  <section class="wrap about">
+    <div class="about-text">
+      <h2>${PROJET.titre[lang]}</h2>
+      ${PROJET.texte[lang].map(p=>`<p>${p}</p>`).join('')}
+      <div class="chips">${PROJET.points[lang].map(c=>`<span>${c}</span>`).join('')}</div>
+    </div>
+    <div class="about-photos">${PROJET.photos.map((src,i)=>photo(src, 'Bac ' + (i+1))).join('')}</div>
+  </section>
+  <section class="wrap" id="collections">
+    <div class="sec-head"><div><h2>${t('collections')}</h2><p>${t('collP')}</p></div></div>
+    <div class="grid">
+      ${CATALOG.filter(c=>c.accueil!==false).map(catCard).join('')}
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="sec-head"><h2>${t('howT')}</h2></div>
+    <div class="how">
+      <div><strong>${t('h1')}</strong><span>${t('h1s')}</span></div>
+      <div><strong>${t('h2')}</strong><span>${t('h2s')}</span></div>
+      <div><strong>${t('h3')}</strong><span>${t('h3s')}</span></div>
+      <div><strong>${t('h4')}</strong><span>${t('h4s')}</span></div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="sec-head"><div><h2>${USAGES.titre[lang]}</h2><p>${USAGES.intro[lang]}</p></div></div>
+    <div class="grid usages">
+      ${USAGES.idees.map(u=>`<article class="card">${photo(u.image, u.titre[lang])}
+        <div class="card-body"><h3 style="font-size:1.15rem">${u.titre[lang]}</h3><p>${u.texte[lang]}</p></div></article>`).join('')}
+    </div>
+  </section></div>`;
+}
+
+function epiphyteView(){
+  const E = EPIPHYTE[lang];
+  const schema = `<svg viewBox="0 0 440 300" class="schema" role="img" aria-label="${E.titre}">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3ddc84"/></marker></defs>
+    <path d="M40 270Q60 200 150 196Q260 186 330 210Q400 230 410 270Z" fill="#1f2b25" stroke="#33443a"/>
+    <g stroke="#cdbf9f" stroke-width="2" fill="none" stroke-linecap="round">
+      <path d="M130 186q-10 30-32 58"/><path d="M165 186q2 30-8 62"/><path d="M215 186q10 26 30 52"/><path d="M262 186q18 22 44 36"/><path d="M150 186q-25 20-40 25"/>
+    </g>
+    <g stroke="#2fae67" stroke-width="3" stroke-linecap="round"><path d="M140 178L122 112"/><path d="M190 174L196 98"/><path d="M240 176L270 108"/></g>
+    <g fill="#3ddc84"><ellipse cx="114" cy="88" rx="18" ry="34" transform="rotate(-20 114 88)"/><ellipse cx="197" cy="70" rx="20" ry="38" transform="rotate(5 197 70)"/><ellipse cx="281" cy="84" rx="18" ry="34" transform="rotate(25 281 84)"/></g>
+    <path d="M100 182Q180 168 290 180" stroke="#8a6440" stroke-width="16" stroke-linecap="round" fill="none"/>
+    <g fill="#eef5f0" font-family="DM Sans,sans-serif" font-size="15" font-weight="700">
+      <text x="338" y="60">${E.feuilles.nom}</text><text x="335" y="138">${E.rhizome.nom}</text><text x="14" y="150">${E.racines.nom}</text>
+    </g>
+    <g stroke="#3ddc84" stroke-width="2" fill="none" marker-end="url(#ar)">
+      <path d="M334 58Q315 62 302 76"/><path d="M332 136Q305 150 294 172"/><path d="M50 160Q70 200 102 226"/>
+    </g>
+  </svg>`;
+  return `<section class="wrap epi">
+    <div class="crumbs"><a href="#" onclick="go('home');return false">${t('home')}</a><span>/</span><strong>${E.titre}</strong></div>
+    <h1 class="page-title">${E.titre}</h1>
+    <p class="page-desc">${E.intro}</p>
+
+    <h2 class="epi-h2">${E.anatomieTitre}</h2>
+    <div class="anatomy">
+      <div class="anatomy-img">${EPIPHYTE.image ? `<img src="${EPIPHYTE.image}" alt="${E.rhizome.nom}">` : schema}</div>
+      <div class="anatomy-parts">
+        ${['feuilles','rhizome','racines'].map(k=>`<div class="part"><strong>${E[k].nom}</strong><span>${E[k].texte}</span></div>`).join('')}
+        <div class="callout">${E.attention}</div>
       </div>
-    `;
-  }
+    </div>
 
-  function openCategory(catId) {
-    const cat = CATALOG.find(c => c.id === catId);
-    const app = document.getElementById('app');
-    app.innerHTML = `
-      <div class="container">
-        <div class="breadcrumb">
-          <a href="#" onclick="goHome(); return false;">${lang === 'fr' ? 'Accueil' : 'Home'}</a> / <strong>${cat.name[lang]}</strong>
+    <h2 class="epi-h2">${E.comportementTitre}</h2>
+    <div class="how epi-cards">${E.comportement.map(c=>`<div><strong>${c[0]}</strong><span>${c[1]}</span></div>`).join('')}</div>
+
+    <div class="tiktok-box">
+      <div><h3>${E.tiktokTitre}</h3><p>${E.tiktokTexte}</p></div>
+      <a class="btn btn-primary" href="https://www.tiktok.com/@theepiphytexpert" target="_blank" rel="noopener">TikTok @theepiphytexpert</a>
+    </div>
+  </section>`;
+}
+
+function catCard(c){
+  const n = c.varieties.length, mp = minPrice(allPlants(c));
+  return `<article class="card clickable" onclick="go('category','${c.id}')">
+    ${photo(c.image, c.name[lang], `${n} ${n>1?t('varieties'):t('variety')}`)}
+    <div class="card-body">
+      <h3>${c.name[lang]}</h3><p>${c.desc[lang]}</p>
+      <div class="card-foot"><span style="color:var(--muted);font-size:.9rem">${mp!==null?`${t('from')} <b style="color:var(--text)">${money(mp)}</b>`:''}</span><span class="arrow">${t('explore')}</span></div>
+    </div></article>`;
+}
+
+function fonctionnementView(){
+  const F = FONCTIONNEMENT[lang];
+  return `<section class="wrap">
+    <div class="crumbs"><a href="#" onclick="go('home');return false">${t('home')}</a><span>/</span><strong>${F.titre}</strong></div>
+    <h1 class="page-title">${F.titre}</h1>
+    <p class="page-desc">${F.intro}</p>
+    <div class="process">
+      ${F.etapes.map((e,i)=>`<div class="tl done"><div class="dot">${i+1}</div><div><strong>${e[0]}</strong><span>${e[1]}</span></div></div>`).join('')}
+    </div>
+    <h2 class="epi-h2">${F.bonTitre}</h2>
+    <div class="how epi-cards">${F.bon.map(c=>`<div class="no-num"><strong>${c[0]}</strong><span>${c[1]}</span></div>`).join('')}</div>
+    <div class="tiktok-box">
+      <div><h3>${F.suiviTitre}</h3><p>${F.suiviTexte}</p></div>
+      <button class="btn btn-primary" onclick="openTracker()">${t('track')}</button>
+    </div>
+  </section>`;
+}
+
+function shopView(){
+  return `<section class="wrap">
+    <div class="crumbs"><a href="#" onclick="go('home');return false">${t('home')}</a><span>/</span><strong>${t('shop')}</strong></div>
+    <h1 class="page-title">${t('shop')}</h1>
+    <p class="page-desc">${t('shopP')}</p>
+    <div class="grid">${CATALOG.map(catCard).join('')}</div>
+  </section>`;
+}
+
+function categoryView(catId){
+  const c = CATALOG.find(x=>x.id===catId);
+  return `<section class="wrap">
+    <div class="crumbs"><a href="#" onclick="go('home');return false">${t('home')}</a><span>/</span><strong>${c.name[lang]}</strong></div>
+    <h1 class="page-title">${c.name[lang]}</h1>
+    <p class="page-desc">${c.desc[lang]}</p>
+    <div class="grid">
+      ${c.varieties.map(v=>{
+        const a = avail(v.plants).length, mp = minPrice(v.plants);
+        return `<article class="card clickable" onclick="go('variety','${c.id}','${v.id}')">
+          ${photo(v.image, v.name[lang], `${a} ${t('available')}`)}
+          <div class="card-body">
+            <h3>${v.name[lang]}</h3><p>${v.desc[lang]}</p>
+            <div class="card-foot"><span style="color:var(--muted);font-size:.9rem">${mp!==null?`${t('from')} <b style="color:var(--text)">${money(mp)}</b>`:''}</span><span class="arrow">${t('see')}</span></div>
+          </div></article>`;
+      }).join('')}
+    </div></section>`;
+}
+
+function varietyView(catId, varId){
+  const c = CATALOG.find(x=>x.id===catId), v = c.varieties.find(x=>x.id===varId);
+  const plants = [...v.plants].sort((a,b)=>(a.vendu?1:0)-(b.vendu?1:0));
+  return `<section class="wrap">
+    <div class="crumbs"><a href="#" onclick="go('home');return false">${t('home')}</a><span>/</span>
+      <a href="#" onclick="go('category','${c.id}');return false">${c.name[lang]}</a><span>/</span><strong>${v.name[lang]}</strong></div>
+    <h1 class="page-title">${v.name[lang]}</h1>
+    <p class="page-desc">${v.desc[lang]}</p>
+    ${avail(v.plants).length ? '' : waitlistBox(c, v)}
+    ${plants.length ? `<div class="grid">${plants.map(p=>{
+      const inCart = cart.includes(p.id);
+      return `<article class="card ${p.vendu?'sold':''}">
+        ${photo(p.image, p.name[lang], p.vendu ? t('sold') : t('unique'))}
+        <div class="card-body">
+          <h3 style="font-size:1.1rem">${p.name[lang]}</h3><p>${p.desc[lang]}</p>
+          <div class="card-foot">
+            <span class="price">${money(p.price)}<small>CAD</small></span>
+            ${p.vendu ? `<button class="btn btn-ghost" disabled>${t('sold')}</button>`
+              : `<button class="btn ${inCart?'btn-ghost':'btn-primary'}" onclick="toggleCart('${p.id}')">${inCart?t('inCart'):t('add')}</button>`}
+          </div>
+        </div></article>`;
+    }).join('')}</div>` : ''}
+  </section>`;
+}
+
+/* ---------- Liste d'attente (bouton « M'avertir ») ---------- */
+function waitlistBox(c, v){
+  const done = load('tee_waitlist', []).includes(v.id);
+  return `<div class="waitlist" id="waitlist">
+    <div class="waitlist-text"><strong>${t('wlTitle')}</strong><span>${done ? t('wlDone') : t('wlText')}</span></div>
+    ${done ? '' : `<form class="waitlist-form" onsubmit="joinWaitlist(event,'${c.id}','${v.id}')">
+      <input type="email" name="email" required placeholder="${t('wlEmail')}" autocomplete="email">
+      <button class="btn btn-primary" id="wl-btn">${t('wlBtn')}</button>
+    </form>`}
+  </div>`;
+}
+async function joinWaitlist(e, catId, varId){
+  e.preventDefault();
+  const c = CATALOG.find(x=>x.id===catId), v = c.varieties.find(x=>x.id===varId);
+  const email = e.target.email.value.trim(), btn = document.getElementById('wl-btn');
+  btn.disabled = true; btn.textContent = t('sending');
+  try{
+    const r = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+      method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify({ _subject:`Liste d'attente — ${c.name.fr} ${v.name.fr}`, _template:'table',
+        Type:"Liste d'attente", Section:c.name.fr, Variete:v.name.fr, email, Langue:lang })
+    });
+    const j = await r.json();
+    if(String(j.success)!=='true') throw new Error(j.message);
+    const list = load('tee_waitlist', []); list.push(v.id); save('tee_waitlist', list);
+    render(); toast(t('wlDone'));
+  }catch(err){
+    toast(t('err')); btn.disabled = false; btn.textContent = t('wlBtn');
+  }
+}
+
+/* ---------- Cart ---------- */
+function toggleCart(id){
+  if(cart.includes(id)) cart = cart.filter(x=>x!==id);
+  else { cart.push(id); toast(`${findPlant(id).p.name[lang]} ${t('added')}`); bump(); }
+  save('tee_cart', cart); render();
+}
+function removeItem(id){ cart = cart.filter(x=>x!==id); save('tee_cart', cart); updateCount(); renderCart(); if(view.name==='variety') render(); }
+function updateCount(){ document.getElementById('cart-count').textContent = cart.length; }
+function bump(){ const b=document.getElementById('cart-btn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
+function cartItems(){ return cart.map(findPlant).filter(x=>x && !x.p.vendu); }
+function totals(){ const sub = cartItems().reduce((s,x)=>s+x.p.price,0); const ship = mode==='delivery'?FRAIS_LIVRAISON:0; return {sub, ship, total:sub+ship}; }
+
+function openCart(){ lastOrder=null; renderCart(); document.getElementById('drawer').classList.add('open'); document.getElementById('overlay').classList.add('show'); }
+function closeCart(){ document.getElementById('drawer').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); }
+function setMode(m){ mode = m; renderCart(); }
+
+function renderCart(){
+  const body = document.getElementById('drawer-body');
+  if(lastOrder) return body.innerHTML = successView();
+  const items = cartItems();
+  if(!items.length){
+    body.innerHTML = `<div class="empty" style="border:0">${t('empty')}<br><br><button class="btn btn-primary" onclick="closeCart();go('home')">${t('browse')}</button></div>`;
+    return;
+  }
+  const f = document.getElementById('order-form');
+  const keep = f ? Object.fromEntries(new FormData(f)) : {};
+  const {sub, ship, total} = totals();
+  body.innerHTML = `
+    ${items.map(({c,v,p})=>`<div class="line">${photo(p.image,p.name[lang])}
+      <div class="line-info"><strong>${p.name[lang]}</strong><span>${c.name[lang]} · ${v.name[lang]}</span></div>
+      <div style="text-align:right"><strong>${money(p.price)}</strong><br><button class="rm" onclick="removeItem('${p.id}')">${t('remove')}</button></div></div>`).join('')}
+    <div class="opts">
+      <label class="opt"><input type="radio" name="m" ${mode==='pickup'?'checked':''} onchange="setMode('pickup')"><div><strong>${t('pickup')}</strong><small>${t('pickupS')}</small></div><b>${t('free')}</b></label>
+      <label class="opt"><input type="radio" name="m" ${mode==='delivery'?'checked':''} onchange="setMode('delivery')"><div><strong>${t('delivery')}</strong><small>${t('deliveryS')}</small></div><b>${money(FRAIS_LIVRAISON)}</b></label>
+    </div>
+    <p class="note">${t('note')}</p>
+    <div class="totals">
+      <div><span>${t('subtotal')}</span><span>${money(sub)}</span></div>
+      <div><span>${t('shipping')}</span><span>${ship?money(ship):t('free')}</span></div>
+      <div class="grand"><span>${t('total')}</span><span>${money(total)} CAD</span></div>
+    </div>
+    <form id="order-form" onsubmit="submitOrder(event)">
+      <div class="field"><label>${t('name')}</label><input name="nom" required autocomplete="name"></div>
+      <div class="field"><label>${t('email')}</label><input name="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label>${t('phone')}</label><input name="contact" placeholder="514-000-0000 / @pseudo"></div>
+      ${mode==='delivery'?`<div class="delivery-box">
+        <strong>${t('dTitle')}</strong>
+        <div class="field"><label>${t('addrStreet')}</label><input name="adresse" required autocomplete="street-address"></div>
+        <div class="field-row">
+          <div class="field"><label>${t('addrApt')}</label><input name="appartement"></div>
+          <div class="field"><label>${t('addrPostal')}</label><input name="codepostal" required autocomplete="postal-code" pattern="[A-Za-z][0-9][A-Za-z] ?[0-9][A-Za-z][0-9]" placeholder="H2X 1Y4"></div>
         </div>
-        <h1>${cat.name[lang]}</h1>
-        <p class="section-desc">${cat.desc[lang]}</p>
-        <div class="grid">
-          ${cat.varieties.map(v => `
-            <div class="card" style="cursor:pointer;" onclick="openVariety('${cat.id}', '${v.id}')">
-              <img src="${v.image}" alt="${v.name[lang]}">
-              <div class="card-body">
-                <div>
-                  <h3>${v.name[lang]}</h3>
-                  <p>${v.desc[lang]}</p>
-                </div>
-                <button class="btn-primary">${lang === 'fr' ? `Voir les plantes (${v.plants.length}) →` : `View available plants (${v.plants.length}) →`}</button>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    `;
+        <div class="field"><label>${t('addrPhone')}</label><input name="telephone" type="tel" required autocomplete="tel" placeholder="514-000-0000"></div>
+        <div class="field"><label>${t('addrNotes')}</label><input name="instructions"></div>
+      </div>`:''}
+      <button class="btn btn-primary" style="width:100%" id="send-btn">${t('send')} · ${money(total)}</button>
+    </form>`;
+  const nf = document.getElementById('order-form');
+  for(const [k,val] of Object.entries(keep)) if(nf.elements[k]) nf.elements[k].value = val;
+}
+
+async function submitOrder(e){
+  e.preventDefault();
+  const f = e.target, btn = document.getElementById('send-btn');
+  const d = Object.fromEntries(new FormData(f));
+  const items = cartItems(), {total} = totals();
+  const id = 'TEE-' + Date.now().toString().slice(-5);
+  btn.disabled = true; btn.textContent = t('sending');
+  try{
+    const r = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+      method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify({
+        _subject:`Nouvelle commande ${id} — ${total} $`, _template:'table',
+        Numero_Commande:id, Client:d.nom, email:d.email, Contact:d.contact||'—',
+        Plantes: items.map(x=>`${x.p.id} · ${x.p.name.fr} (${x.p.price} $)`).join(' | '),
+        Reception: mode==='delivery' ? `Livraison Montréal (${FRAIS_LIVRAISON} $) — ${d.adresse}${d.appartement?', app. '+d.appartement:''}, ${(d.codepostal||'').toUpperCase()} — Tél. ${d.telephone}${d.instructions?' — Instructions : '+d.instructions:''}` : 'Ramassage H3S 2H8',
+        Total:`${total} $ CAD`, Langue: lang
+      })
+    });
+    const j = await r.json();
+    if(String(j.success)!=='true') throw new Error(j.message);
+    const orders = load('tee_orders', {}); orders[id] = Date.now(); save('tee_orders', orders);
+    lastOrder = id; cart = []; save('tee_cart', cart); updateCount(); renderCart(); if(view.name==='variety') render();
+  }catch(err){
+    toast(t('err')); btn.disabled = false; btn.textContent = t('send');
   }
+}
 
-  function openVariety(catId, varId) {
-    const cat = CATALOG.find(c => c.id === catId);
-    const variety = cat.varieties.find(v => v.id === varId);
-    const app = document.getElementById('app');
-    app.innerHTML = `
-      <div class="container">
-        <div class="breadcrumb">
-          <a href="#" onclick="goHome(); return false;">${lang === 'fr' ? 'Accueil' : 'Home'}</a> /
-          <a href="#" onclick="openCategory('${cat.id}'); return false;">${cat.name[lang]}</a> /
-          <strong>${variety.name[lang]}</strong>
-        </div>
-        <h1>${variety.name[lang]}</h1>
-        <p class="section-desc">${variety.desc[lang]}</p>
-        <div class="grid">
-          ${variety.plants.map(p => {
-            const inCart = cart.some(item => item.id === p.id);
-            return `
-              <div class="card">
-                <img src="${p.image}" alt="${p.name[lang]}">
-                <div class="card-body">
-                  <div>
-                    <span class="badge">${lang === 'fr' ? 'Plante unique en photo' : 'Exact plant pictured'}</span>
-                    <h3>${p.name[lang]}</h3>
-                    <p>${p.desc[lang]}</p>
-                  </div>
-                  <div>
-                    <div class="price">${p.price} $ CAD</div>
-                                        <button class="${inCart ? '' : 'btn-primary'}" style="width:100%;" onclick="addToCart('${cat.id}','${variety.id}','${p.id}')">
-                      ${inCart ? (lang === 'fr' ? '✓ Dans le panier' : '✓ In cart') : (lang === 'fr' ? 'Choisir cette plante' : 'Select this plant')}
-                    </button>
-                  </div>
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      </div>
-    `;
-  }
+function successView(){
+  return `<div class="success fade">
+    <div class="check">✓</div>
+    <h2 class="serif" style="font-size:1.6rem">${t('okT')}</h2>
+    <p style="color:var(--muted);margin-top:.6rem">${t('okP')}</p>
+    <div class="order-code">${lastOrder}</div>
+    <button class="btn btn-ghost" onclick="navigator.clipboard?.writeText('${lastOrder}');toast(t('copied'))">${t('copy')}</button>
+    <div class="next">
+      <div><b>1</b>${t('n1')}</div><div><b>2</b>${t('n2')}</div><div><b>3</b>${t(mode==='delivery'?'n3d':'n3')}</div>
+    </div>
+    <button class="btn btn-primary" style="width:100%" onclick="closeCart();go('home')">${t('done')}</button>
+  </div>`;
+}
 
-  function addToCart(catId, varId, plantId) {
-    if (cart.some(i => i.id === plantId)) return;
-    const cat = CATALOG.find(c => c.id === catId);
-    const variety = cat.varieties.find(v => v.id === varId);
-    const plant = variety.plants.find(p => p.id === plantId);
-    cart.push({ id: plant.id, name: plant.name.fr, price: plant.price });
-    updateCartCount();
-    openVariety(catId, varId);
-  }
+/* ---------- Tracking ---------- */
+function openTracker(){ document.getElementById('track-modal').classList.add('show'); document.getElementById('track-result').innerHTML=''; setTimeout(()=>document.getElementById('track-input').focus(),50); }
+function checkOrder(){
+  const code = document.getElementById('track-input').value.trim().toUpperCase();
+  const res = document.getElementById('track-result');
+  const status = COMMANDES[code] || (load('tee_orders',{})[code] ? 'recue' : null);
+  if(!status){ res.innerHTML = `<p style="color:var(--danger);margin-top:1rem">${t('notFound')}</p>`; return; }
+  const idx = ['recue','interac','preparation','prete'].indexOf(status);
+  const steps = [['s1','s1s'],['s2','s2s'],['s3','s3s'],['s4','s4s']];
+  res.innerHTML = `<div class="timeline fade">
+    <p style="margin-bottom:1rem;font-weight:700">${t('order')} ${code}</p>
+    ${steps.map(([a,b],i)=>`<div class="tl ${i<=idx?'done':''} ${i===idx?'current':''}">
+      <div class="dot">${i<=idx?'✓':i+1}</div><div><strong>${t(a)}</strong><span>${t(b)}</span></div></div>`).join('')}
+  </div>`;
+}
 
-  function removeFromCart(plantId) {
-    cart = cart.filter(i => i.id !== plantId);
-    updateCartCount();
-    renderCart();
-  }
+/* ---------- Misc ---------- */
+let toastTimer;
+function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),2400); }
+function toggleLang(){ lang = lang==='fr'?'en':'fr'; document.getElementById('lang-btn').textContent = lang==='fr'?'EN':'FR'; render(); if(document.getElementById('drawer').classList.contains('open')) renderCart(); }
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeCart(); document.getElementById('track-modal').classList.remove('show'); }});
+function toggleMenu(e){ e.stopPropagation(); document.getElementById('info-menu').classList.toggle('open'); }
+function closeMenu(){ document.getElementById('info-menu').classList.remove('open'); }
+document.addEventListener('click', e=>{ if(!e.target.closest('.dropdown')) closeMenu(); });
 
-  function updateCartCount() {
-    document.getElementById('nav-cart').innerText = `${lang === 'fr' ? 'Panier' : 'Cart'} (${cart.length})`;
-  }
-
-  function openCart() {
-    renderCart();
-    document.getElementById('cart-modal').classList.add('active');
-  }
-
-  function renderCart() {
-    const container = document.getElementById('cart-items');
-    const checkout = document.getElementById('checkout-section');
-    if (cart.length === 0) {
-      container.innerHTML = `<p style="color:var(--muted);">${lang === 'fr' ? 'Votre panier est vide.' : 'Your cart is empty.'}</p>`;
-      checkout.style.display = 'none';
-      return;
-    }
-    checkout.style.display = 'block';
-    const mode = document.getElementById('delivery-mode').value;
-    document.getElementById('address-group').style.display = mode === 'delivery' ? 'block' : 'none';
-    document.getElementById('input-address').required = (mode === 'delivery');
-
-    const subtotal = cart.reduce((sum, i) => sum + i.price, 0);
-    const shipping = mode === 'delivery' ? 20 : 0;
-    const total = subtotal + shipping;
-
-    container.innerHTML = cart.map(i => `
-      <div class="cart-item">
-        <span>${i.name}</span>
-        <div>
-          <strong>${i.price} $</strong>
-          <button onclick="removeFromCart('${i.id}')" style="margin-left:0.5rem; padding:0.2rem 0.5rem;">✕</button>
-        </div>
-      </div>
-    `).join('');
-
-    document.getElementById('cart-total').innerText = `Total : ${total} $ CAD`;
-  }
-
-  function prepareOrder(e) {
-    const orderId = 'TEE-' + Math.floor(1000 + Math.random() * 9000);
-    const mode = document.getElementById('delivery-mode').value;
-    const subtotal = cart.reduce((sum, i) => sum + i.price, 0);
-    const total = subtotal + (mode === 'delivery' ? 20 : 0);
-
-    document.getElementById('mail-subject').value = `Nouvelle commande ${orderId} - The Epiphyte Expert`;
-    document.getElementById('mail-order-id').value = orderId;
-    document.getElementById('mail-items').value = cart.map(i => `${i.name} (${i.price}$)`).join(' | ');
-    document.getElementById('mail-delivery').value = mode === 'delivery' ? 'Livraison Montréal (20$)' : 'Ramassage gratuit (H3S 2H8)';
-    document.getElementById('mail-total').value = `${total} $ CAD`;
-
-    localStorage.setItem('order_' + orderId, JSON.stringify({ status: 'recue', items: cart, total }));
-    alert(lang === 'fr'
-      ? `Votre numéro de commande est : ${orderId}\nNotez-le pour suivre votre commande sur le site !`
-      : `Your order number is: ${orderId}\nSave it to track your order on the website!`);
-  }
-
-  function openTracker() {
-    document.getElementById('track-modal').classList.add('active');
-  }
-
-  function checkOrderStatus() {
-    const code = document.getElementById('track-input').value.trim().toUpperCase();
-    const res = document.getElementById('track-result');
-    const savedLocal = JSON.parse(localStorage.getItem('order_' + code) || 'null');
-    const official = COMMANDES_STATUTS[code];
-
-    const status = official ? official.status : (savedLocal ? savedLocal.status : null);
-
-    if (!status) {
-      res.innerHTML = `<p style="color:#f87171; margin-top:1rem;">${lang === 'fr' ? 'Numéro introuvable. Vérifiez votre courriel de confirmation.' : 'Order number not found. Check your confirmation email.'}</p>`;
-      return;
-    }
-
-    const orderLevels = ['recue', 'interac', 'preparation', 'prete'];
-    const currentIdx = orderLevels.indexOf(status);
-
-    res.innerHTML = `
-      <div class="status-box">
-        <strong>Commande ${code}</strong>
-        <div class="steps">
-          <div class="step ${currentIdx >= 0 ? 'done' : ''}">1. ${lang === 'fr' ? 'Commande reçue' : 'Order received'}</div>
-          <div class="step ${currentIdx >= 1 ? 'done' : ''}">2. ${lang === 'fr' ? 'Paiement Interac accepté' : 'Interac payment accepted'}</div>
-          <div class="step ${currentIdx >= 2 ? 'done' : ''}">3. ${lang === 'fr' ? 'En préparation' : 'Preparing order'}</div>
-          <div class="step ${currentIdx >= 3 ? 'done' : ''}">4. ${lang === 'fr' ? 'Prête (H3S 2H8 / Livraison)' : 'Ready (H3S 2H8 / Delivery)'}</div>
-        </div>
-      </div>
-    `;
-  }
-
-  function closeModal(id) {
-    document.getElementById(id).classList.remove('active');
-  }
-
-  function toggleLang() {
-    lang = lang === 'fr' ? 'en' : 'fr';
-    document.getElementById('lang-btn').innerText = lang === 'fr' ? 'EN' : 'FR';
-    document.getElementById('nav-shop').innerText = lang === 'fr' ? 'Boutique' : 'Shop';
-    document.getElementById('nav-track').innerText = lang === 'fr' ? 'Suivi commande' : 'Track order';
-    updateCartCount();
-    goHome();
-  }
-
-  goHome();
+window.addEventListener('hashchange', route);
+route();
 </script>
 </body>
 </html>
-
