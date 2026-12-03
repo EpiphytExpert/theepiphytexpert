@@ -165,7 +165,6 @@
 <footer>
   <p><strong>The Epiphyte Expert</strong> — Montréal (H3S 2H8) • TikTok: @theepiphytexpert</p>
 </footer>
-
 <script>
   let lang = 'fr';
   let cart = [];
@@ -188,3 +187,193 @@
           id: "buce-brownie",
           name: { fr: "Bucephalandra Brownie Ghost", en: "Bucephalandra Brownie Ghost" },
           desc: {
+            fr: "Variété très recherchée aux feuilles sombres tirant vers le bleu-violet sous un bon éclairage.",
+            en: "Highly sought-after variety with dark leaves shifting toward blue-purple under good lighting."
+          },
+          image: "https://unsplash.com",
+          plants: [
+            {
+              id: "BG-01",
+              name: { fr: "Spécimen #BG-01 (Rhizome 5 feuilles)", en: "Specimen #BG-01 (5-leaf rhizome)" },
+              desc: { fr: "Plante exacte sur la photo, saine et sans algues.", en: "Exact plant pictured, healthy and algae-free." },
+              price: 25,
+              image: "https://unsplash.com"
+            },
+            {
+              id: "BG-02",
+              name: { fr: "Spécimen #BG-02 (Touffe dense)", en: "Specimen #BG-02 (Dense clump)" },
+              desc: { fr: "Plante exacte sur la photo, prête à fixer sur roche ou racine.", en: "Exact plant pictured, ready to attach to rock or driftwood." },
+              price: 35,
+              image: "https://unsplash.com"
+            }
+          ]
+        },
+        {
+          id: "buce-kedagang",
+          name: { fr: "Bucephalandra Kedagang", en: "Bucephalandra Kedagang" },
+          desc: {
+            fr: "Feuilles allongées vert foncé parsemées de petits points argentés.",
+            en: "Elongated dark green leaves speckled with tiny silver dots."
+          },
+          image: "https://unsplash.com",
+          plants: [
+            {
+              id: "KD-01",
+              name: { fr: "Spécimen #KD-01", en: "Specimen #KD-01" },
+              desc: { fr: "Plante exacte en photo, acclimatée en aquarium.", en: "Exact plant shown, aquarium acclimated." },
+              price: 18,
+              image: "https://unsplash.com"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "fougeres",
+      name: { fr: "Fougères (Microsorum)", en: "Ferns (Microsorum)" },
+      desc: {
+        fr: "Fougères aquatiques robustes et faciles d'entretien, idéales pour structurer l'arrière-plan ou le milieu d'aquarium.",
+        en: "Hardy, easy-care aquatic ferns ideal for structuring the midground or background of your aquascape."
+      },
+      image: "https://unsplash.com",
+      varieties: [
+        {
+          id: "java-trident",
+          name: { fr: "Microsorum Pteropus Trident", en: "Microsorum Pteropus Trident" },
+          desc: {
+            fr: "Fougère de Java aux feuilles fines divisées en plusieurs lobes élégants.",
+            en: "Java fern with narrow leaves divided into multiple elegant lobes."
+          },
+          image: "https://unsplash.com",
+          plants: [
+            {
+              id: "TR-01",
+              name: { fr: "Portion Trident #TR-01", en: "Trident Portion #TR-01" },
+              desc: { fr: "Plante exacte sur la photo, beau système racinaire.", en: "Exact plant in photo, strong root system." },
+              price: 15,
+              image: "https://unsplash.com"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "anubias",
+      name: { fr: "Anubias", en: "Anubias" },
+      desc: {
+        fr: "Plantes épiphytes ultra-résistantes aux feuilles épaisses, parfaites pour tous les niveaux d'éclairage.",
+        en: "Ultra-hardy epiphytic plants with thick leaves, perfect for any lighting level."
+      },
+      image: "https://unsplash.com",
+      varieties: [
+        {
+          id: "anubias-petite",
+          name: { fr: "Anubias Barteri var. Nana Petite", en: "Anubias Barteri var. Nana Petite" },
+          desc: {
+            fr: "La plus petite des Anubias, idéale pour créer des détails précis sur les racines et pierres.",
+            en: "The smallest of the Anubias, ideal for creating fine details on driftwood and stones."
+          },
+          image: "https://unsplash.com",
+          plants: [
+            {
+              id: "AP-01",
+              name: { fr: "Anubias Petite #AP-01", en: "Anubias Petite #AP-01" },
+              desc: { fr: "Plante exacte sur la photo, croissance compacte.", en: "Exact plant in photo, compact growth." },
+              price: 14,
+              image: "https://unsplash.com"
+            }
+          ]
+        }
+      ]
+    }
+  ];
+
+  function goHome() {
+    const app = document.getElementById('app');
+    app.innerHTML = `
+      <section class="hero">
+        <h1>THE <span style="color:var(--accent)">EPIPHYTE</span> EXPERT</h1>
+        <p>${lang === 'fr'
+          ? 'Plantes aquatiques et épiphytes sélectionnées à Montréal. Choisissez votre catégorie, explorez les variétés et réservez la plante exacte en photo.'
+          : 'Curated aquatic & epiphytic plants in Montreal. Choose your category, explore varieties, and reserve the exact plant pictured.'}</p>
+        <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
+          <span class="badge">${lang === 'fr' ? 'Ramassage gratuit : H3S 2H8' : 'Free Pickup: H3S 2H8'}</span>
+          <span class="badge">${lang === 'fr' ? 'Livraison Montréal : 20 $' : 'Montreal Delivery: $20'}</span>
+          <span class="badge">${lang === 'fr' ? 'Paiement Interac après confirmation' : 'Interac e-Transfer after confirmation'}</span>
+        </div>
+      </section>
+      <div class="container">
+        <h2>${lang === 'fr' ? 'Nos Collections' : 'Our Collections'}</h2>
+        <div class="grid">
+          ${CATALOG.map(cat => `
+            <div class="card" style="cursor:pointer;" onclick="openCategory('${cat.id}')">
+              <img src="${cat.image}" alt="${cat.name[lang]}">
+              <div class="card-body">
+                <div>
+                  <h3>${cat.name[lang]}</h3>
+                  <p>${cat.desc[lang]}</p>
+                </div>
+                <button class="btn-primary">${lang === 'fr' ? 'Voir les variétés →' : 'View varieties →'}</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function openCategory(catId) {
+    const cat = CATALOG.find(c => c.id === catId);
+    const app = document.getElementById('app');
+    app.innerHTML = `
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#" onclick="goHome(); return false;">${lang === 'fr' ? 'Accueil' : 'Home'}</a> / <strong>${cat.name[lang]}</strong>
+        </div>
+        <h1>${cat.name[lang]}</h1>
+        <p class="section-desc">${cat.desc[lang]}</p>
+        <div class="grid">
+          ${cat.varieties.map(v => `
+            <div class="card" style="cursor:pointer;" onclick="openVariety('${cat.id}', '${v.id}')">
+              <img src="${v.image}" alt="${v.name[lang]}">
+              <div class="card-body">
+                <div>
+                  <h3>${v.name[lang]}</h3>
+                  <p>${v.desc[lang]}</p>
+                </div>
+                <button class="btn-primary">${lang === 'fr' ? `Voir les plantes (${v.plants.length}) →` : `View available plants (${v.plants.length}) →`}</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function openVariety(catId, varId) {
+    const cat = CATALOG.find(c => c.id === catId);
+    const variety = cat.varieties.find(v => v.id === varId);
+    const app = document.getElementById('app');
+    app.innerHTML = `
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#" onclick="goHome(); return false;">${lang === 'fr' ? 'Accueil' : 'Home'}</a> /
+          <a href="#" onclick="openCategory('${cat.id}'); return false;">${cat.name[lang]}</a> /
+          <strong>${variety.name[lang]}</strong>
+        </div>
+        <h1>${variety.name[lang]}</h1>
+        <p class="section-desc">${variety.desc[lang]}</p>
+        <div class="grid">
+          ${variety.plants.map(p => {
+            const inCart = cart.some(item => item.id === p.id);
+            return `
+              <div class="card">
+                <img src="${p.image}" alt="${p.name[lang]}">
+                <div class="card-body">
+                  <div>
+                    <span class="badge">${lang === 'fr' ? 'Plante unique en photo' : 'Exact plant pictured'}</span>
+                    <h3>${p.name[lang]}</h3>
+                    <p>${p.desc[lang]}</p>
+                  </div>
+                  <div>
+                    <div class="price">${p.price} $ CAD</div>
