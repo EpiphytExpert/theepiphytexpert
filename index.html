@@ -73,6 +73,7 @@
   .how strong{display:block;margin-bottom:.2rem}
   .how span{color:var(--muted);font-size:.9rem}
   .how span b{color:var(--text);font-weight:500}
+  .how span small{font-size:.8rem}
 
   /* Cards */
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.4rem}
@@ -183,6 +184,22 @@
   .about-photos .ph{border-radius:var(--radius)}
   @media (max-width:640px){.about-photos{grid-template-columns:1fr}}
   .bar,nav{flex-wrap:wrap}
+  .offers{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .offer{padding:1.6rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+  .offer strong{display:block;font-family:'Fraunces',Georgia,serif;font-size:1.4rem;color:var(--accent);margin-bottom:.4rem}
+  .offer span{color:var(--muted)}
+  .section-intro{color:var(--muted);margin-bottom:1.2rem}
+  .template-box{margin-top:2.5rem;padding:1.8rem;border-radius:var(--radius);border:1px solid rgba(61,220,132,.4);background:linear-gradient(135deg,rgba(61,220,132,.1),transparent)}
+  .template-box h3{font-size:1.4rem;margin-bottom:.4rem}
+  .template-box p{color:var(--muted);margin-bottom:1rem}
+  .template{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:1.2rem 1.4rem;margin-bottom:1rem;font-family:inherit;font-size:.92rem;line-height:1.7;color:var(--text);white-space:pre-wrap;max-width:620px}
+  .mail-link{color:var(--accent);font-weight:700;white-space:nowrap}
+  .req-list{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+  .req{display:flex;gap:1rem;padding:1.1rem 1.2rem;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  .req .dot{background:var(--accent);border-color:var(--accent);color:#03140a;font-weight:700}
+  .req strong{display:block;margin-bottom:.15rem}
+  .req span{color:var(--muted);font-size:.92rem}
+  @media (max-width:760px){.offers,.req-list{grid-template-columns:1fr}}
   .dropdown{position:relative}
   .menu{position:absolute;top:calc(100% + .4rem);right:0;min-width:230px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.4rem;display:none;box-shadow:0 18px 40px -12px rgba(0,0,0,.7);z-index:50}
   .menu.open{display:grid}
@@ -235,6 +252,7 @@
     <nav>
       <button class="nav-btn" onclick="go('boutique')" data-t="shop"></button>
       <button class="nav-btn" onclick="go('epiphyte')" data-t="epi"></button>
+      <button class="nav-btn" onclick="go('services')" data-t="services"></button>
       <div class="dropdown">
         <button class="nav-btn" onclick="toggleMenu(event)"><span data-t="infos"></span> ▾</button>
         <div class="menu" id="info-menu">
@@ -254,7 +272,6 @@
   <div class="foot">
     <div><strong style="color:var(--text)">The Epiphyte Expert</strong><br>Montréal · H3S 2H8</div>
     <div><a href="https://www.tiktok.com/@theepiphytexpert" target="_blank" rel="noopener">TikTok @theepiphytexpert</a></div>
-    <div data-t="footPay"></div>
   </div>
 </footer>
 
@@ -294,11 +311,11 @@ const PROJET = {
   photos: ["", "", ""],
   titre: { fr:"Cultivé par passion, à Montréal", en:"Grown out of passion, in Montreal" },
   texte: {
-    fr:["Toutes les plantes que vous voyez sur ce site poussent chez moi. Je les cultive, je les observe et je les photographie une par une avant de les proposer.",
-        "Je préfère la qualité à la quantité : peu de plantes, mais chacune choisie avec soin. Quand un spécimen est vendu, le suivant prend le temps qu'il faut pour pousser.",
+    fr:["Toutes les plantes que vous voyez sur ce site sont cultivées par l'Expert. Chacune est observée et photographiée individuellement avant d'être proposée.",
+        "L'Expert privilégie la qualité à la quantité : peu de plantes, mais chacune choisie avec soin. Quand un spécimen est vendu, le suivant prend le temps qu'il faut pour pousser.",
         "Suivez l'évolution sur TikTok : <a href='https://www.tiktok.com/@theepiphytexpert' target='_blank'>@theepiphytexpert</a>"],
-    en:["Every plant you see on this site grows at my place. I grow them, watch them and photograph them one by one before listing them.",
-        "I'd rather have quality than quantity: just a few plants, each one picked with care. When a specimen sells, the next one takes the time it needs to grow.",
+    en:["Every plant you see on this site is grown by the Expert. Each one is observed and photographed individually before being listed.",
+        "The Expert favors quality over quantity: just a few plants, each one picked with care. When a specimen sells, the next one takes the time it needs to grow.",
         "Follow along on TikTok: <a href='https://www.tiktok.com/@theepiphytexpert' target='_blank'>@theepiphytexpert</a>"]
   },
   points: {
@@ -455,21 +472,66 @@ const USAGES = {
 /* Page « Qu'est-ce qu'une épiphyte ? ».
    image : ta photo avec le rhizome fléché, ex. "images/rhizome.jpg". Laisse "" pour afficher le schéma dessiné. */
 /* Page « Comment ça fonctionne » (menu Infos en haut). Modifie les textes librement. */
+/* Page « Entretien & aquascaping » (bouton en haut). Modifie les textes librement.
+   modele : le texte déjà rempli dans le courriel quand le client clique sur le bouton. */
+const SERVICES = {
+  fr:{
+    titre:"Entretien & aquascaping",
+    intro:"Aménagement d'aquarium (aquascaping) ou entretien régulier : deux services offerts par l'expert lui-même.",
+    offres:[
+      ["Entretien mensuel","L'Expert se déplace chaque mois pour garder votre aquarium propre, équilibré et en santé."],
+      ["Aquascaping sur mesure","L'aménagement est conçu en fonction des espèces que vous maintenez, afin de recréer un environnement adapté à leurs besoins. Une facture détaillée vous sera envoyée pour le matériel et la prestation."]
+    ],
+    demandeTitre:"Comment faire une demande ?",
+    demandeIntro:"Envoyez un courriel à l'Expert avec les informations ci-dessous, à :",
+    infos:[
+      ["Une photo de l'aquarium","Une vue d'ensemble, de face, pour évaluer son état actuel."],
+      ["Équipement, eau et poissons","Le type de filtre, l'éclairage, le sol utilisé, les paramètres de l'eau (nitrites, nitrates, ammoniac, pH, dureté) et les types de poissons présents."],
+      ["Ce que vous souhaitez","Un entretien chaque mois, ou un aquascaping sur mesure."],
+      ["Votre budget","Pour un aquascaping : le montant à ne pas dépasser. L'Expert apporte le nécessaire en respectant ce montant."]
+    ],
+    ctaTitre:"Prêt à vous lancer ?",
+    ctaTexte:"Il vous suffit de copier le modèle avec le bouton, de le coller dans votre courriel, de le remplir et de l'envoyer à :",
+    sujet:"Demande d'entretien / aquascaping",
+    modele:"Bonjour,\n\nPhoto de l'aquarium : (à joindre au courriel)\nVolume de l'aquarium : \nDimensions (L x l x h) : \nFiltre : \nÉclairage : \nSol utilisé : \n\nParamètres de l'eau :\n- Nitrites : \n- Nitrates : \n- Ammoniac : \n- pH : \n- Dureté : \n\nTypes de poissons : \n\nCe que je souhaite (entretien mensuel ou aquascaping sur mesure) : \n\nBudget à ne pas dépasser : \nCommentaires : \nMerci !"
+  },
+  en:{
+    titre:"Maintenance & aquascaping",
+    intro:"Aquarium design (aquascaping) or regular maintenance: two services offered by the expert himself.",
+    offres:[
+      ["Monthly maintenance","The Expert comes by every month to keep your aquarium clean, balanced and healthy."],
+      ["Custom aquascaping","The layout is designed around the species you keep, to recreate an environment suited to their needs. A detailed invoice will be sent to you for materials and service."]
+    ],
+    demandeTitre:"How to request it?",
+    demandeIntro:"Email the Expert with the information below, to:",
+    infos:[
+      ["A photo of the aquarium","A full front view to assess its current state."],
+      ["Equipment, water and fish","Filter type, lighting, the substrate used, water parameters (nitrite, nitrate, ammonia, pH, hardness) and the types of fish in the tank."],
+      ["What you want","Monthly maintenance, or custom aquascaping."],
+      ["Your budget","For aquascaping: the amount not to exceed. The Expert brings what's needed within that amount."]
+    ],
+    ctaTitre:"Ready to get started?",
+    ctaTexte:"Just copy the template with the button, paste it into your email, fill it in and send it to:",
+    sujet:"Maintenance / aquascaping request",
+    modele:"Hello,\n\nAquarium photo: (attach to this email)\nAquarium volume: \nDimensions (L x W x H): \nFilter: \nLighting: \nSubstrate: \n\nWater parameters:\n- Nitrite: \n- Nitrate: \n- Ammonia: \n- pH: \n- Hardness: \n\nTypes of fish: \n\nWhat I want (monthly maintenance or custom aquascaping): \n\nBudget not to exceed: \nComments: \nThanks!"
+  }
+};
+
 const FONCTIONNEMENT = {
   fr:{
     titre:"Comment ça fonctionne",
     intro:"The Epiphyte Expert est un petit projet géré par une seule personne. Pour l'instant, tout se fait à la main. Voici comment se passe une commande, le temps que le projet grandisse.",
     etapes:[
       ["Vous envoyez votre commande","Choisissez vos plantes, ouvrez le panier, choisissez ramassage ou livraison et envoyez la commande. Aucun paiement sur le site."],
-      ["Je vous confirme par courriel","Je vérifie la disponibilité et vous envoie un courriel de confirmation avec l'adresse courriel, la question et le mot de passe pour l'Interac."],
-      ["Vous faites l'Interac","Dès que j'accepte le virement, je mets à jour le suivi de commande : « Paiement accepté »."],
+      ["Confirmation par courriel","L'Expert vérifie la disponibilité et vous envoie un courriel de confirmation avec l'adresse courriel, la question et le mot de passe pour l'Interac."],
+      ["Vous faites l'Interac","Dès que l'Expert accepte le virement, le suivi de commande est mis à jour : « Paiement accepté »."],
       ["Ramassage ou livraison","Ramassage : un 2ᵉ courriel vous donne l'adresse (H3S 2H8). Livraison à Montréal : dans un délai de 7 jours maximum à compter de l'acceptation de l'Interac."]
     ],
     bonTitre:"Bon à savoir",
     bon:[
       ["Mise à jour manuelle","Le suivi est mis à jour à la main : il peut y avoir un petit délai entre l'acceptation de l'Interac et l'affichage sur le site."],
       ["Plante plus disponible ?","Inscrivez-vous à la liste d'attente : un courriel vous sera envoyé dès qu'elle sera de nouveau disponible."],
-      ["Une question ?","Répondez simplement au courriel de confirmation ou écrivez-moi sur TikTok : @theepiphytexpert."],
+      ["Une question ?","Répondez simplement au courriel de confirmation ou écrivez à l'Expert sur TikTok : @theepiphytexpert."],
       ["Le site va évoluer","Plus de plantes et de nouvelles options arriveront au fil du temps, à mesure que le projet grandit."]
     ],
     suiviTitre:"Où en est ma commande ?",
@@ -480,15 +542,15 @@ const FONCTIONNEMENT = {
     intro:"The Epiphyte Expert is a small project run by one person. For now, everything is done by hand. Here's how an order works while the project grows.",
     etapes:[
       ["You send your order","Pick your plants, open the cart, choose pickup or delivery and send the order. No payment on the site."],
-      ["I confirm by email","I check availability and send you a confirmation email with the email address, question and password for the Interac."],
-      ["You send the Interac","As soon as I accept the transfer, I update the order tracking to “Payment accepted”."],
+      ["Email confirmation","The Expert checks availability and sends you a confirmation email with the email address, question and password for the Interac."],
+      ["You send the Interac","As soon as the Expert accepts the transfer, the order tracking is updated to “Payment accepted”."],
       ["Pickup or delivery","Pickup: a 2nd email gives you the address (H3S 2H8). Montreal delivery: within 7 days max, starting when the Interac is accepted."]
     ],
     bonTitre:"Good to know",
     bon:[
       ["Manual updates","Tracking is updated by hand, so there may be a short delay between the Interac being accepted and the site showing it."],
       ["Plant no longer available?","Join the waiting list: you'll get an email as soon as it's available again."],
-      ["Questions?","Just reply to the confirmation email or message me on TikTok: @theepiphytexpert."],
+      ["Questions?","Just reply to the confirmation email or message the Expert on TikTok: @theepiphytexpert."],
       ["The site will grow","More plants and new options will come over time as the project grows."]
     ],
     suiviTitre:"Where's my order?",
@@ -514,7 +576,7 @@ const EPIPHYTE = {
       ["Elle survit dans les deux cas","Elle s'adapte à la vie sous l'eau comme hors de l'eau. Lors d'un passage de l'un à l'autre, elle peut perdre quelques feuilles le temps de s'adapter, puis de nouvelles repoussent."]
     ],
     tiktokTitre:"Techniques de culture et collage",
-    tiktokTexte:"Comment cultiver vos épiphytes et comment coller une plante sur une roche ou une racine : tout est expliqué en vidéo sur ma chaîne TikTok."
+    tiktokTexte:"Comment cultiver vos épiphytes et comment coller une plante sur une roche ou une racine : tout est expliqué en vidéo sur la chaîne TikTok de l'Expert."
   },
   en:{
     titre:"What is an epiphytic plant?",
@@ -532,7 +594,7 @@ const EPIPHYTE = {
       ["It survives both ways","It adapts to life underwater or out of water. When switching from one to the other it may lose a few leaves while adjusting, then new ones grow back."]
     ],
     tiktokTitre:"Growing and attaching techniques",
-    tiktokTexte:"How to grow your epiphytes and how to glue a plant onto rock or driftwood: it's all explained on video on my TikTok channel."
+    tiktokTexte:"How to grow your epiphytes and how to glue a plant onto rock or driftwood: it's all explained on video on the Expert's TikTok channel."
   }
 };
 /* ========================================================= */
@@ -544,7 +606,7 @@ const T = {
       seeShop:"Voir la boutique",trackShort:"Suivre ma commande",
       p1:"Ramassage gratuit",p1s:"Code postal H3S 2H8",p2:"Livraison Montréal",p2s:"Forfait 20 $",p3:"Paiement Interac",p3s:"Après confirmation, jamais en ligne",
       howT:"Comment ça marche",h1:"Choisissez",h1s:"La plante exacte en photo.",h2:"Commandez",h2s:"Aucun paiement sur le site.",
-      h3:"Payez par Interac",h3s:"L'adresse courriel, la question et le mot de passe vous sont envoyés par courriel.",h4:"Ramassage",h4s:"Ou livraison à Montréal (20 $), à choisir lors de la confirmation de la commande.",
+      h3:"Paiement",h3s:"<small>Après confirmation de la commande par le vendeur</small>",h4:"Ramassage ou Livraison",h4s:"<small>À choisir lors de la confirmation de la commande</small>",
       collections:"Collections",collP:"Chaque spécimen est unique : une photo, une plante.",
       varieties:"variétés",variety:"variété",from:"dès",explore:"Explorer →",available:"dispo.",see:"Voir les plantes →",
       home:"Accueil",unique:"Spécimen unique",sold:"Vendu",add:"Ajouter",inCart:"✓ Ajouté",noPlant:"Aucune plante disponible pour le moment. Revenez bientôt !",
@@ -561,14 +623,14 @@ const T = {
       trackDesc:"Entrez le numéro reçu à la commande (ex. TEE-10001).",check:"Vérifier",notFound:"Numéro introuvable. Vérifiez votre courriel de confirmation.",
       s1:"Commande reçue",s1s:"Nous vérifions la disponibilité.",s2:"Paiement Interac accepté",s2s:"Merci ! Votre paiement est confirmé.",
       s3:"En préparation",s3s:"Votre plante est préparée avec soin.",s4:"Prête",s4s:"Prête pour le ramassage ou la livraison.",
-      infos:"Infos",wlTitle:"Plus aucune plante disponible pour le moment",wlText:"Laissez votre courriel : vous serez averti dès que de nouvelles plantes seront disponibles.",wlEmail:"Votre courriel",wlBtn:"M'avertir",wlDone:"C'est noté ! Vous recevrez un courriel dès qu'il y en aura de nouveau.",howWorks:"Comment ça fonctionne",epi:"Qu'est-ce qu'une épiphyte ?",shopP:"Toutes nos plantes, classées par catégorie.",footPay:"Paiement par virement Interac uniquement",order:"Commande"},
+      infos:"Infos",copyTpl:"Copier le modèle",copiedTpl:"Modèle copié : collez-le dans votre courriel",services:"Entretien & aquascaping",wlTitle:"Plus aucune plante disponible pour le moment",wlText:"Laissez votre courriel : vous serez averti dès que de nouvelles plantes seront disponibles.",wlEmail:"Votre courriel",wlBtn:"M'avertir",wlDone:"C'est noté ! Vous recevrez un courriel dès qu'il y en aura de nouveau.",howWorks:"Comment ça fonctionne",epi:"Qu'est-ce qu'une épiphyte ?",shopP:"Toutes nos plantes, classées par catégorie.",footPay:"Paiement par virement Interac uniquement",order:"Commande"},
   en:{shop:"Shop",track:"Track order",cart:"Cart",yourCart:"Your cart",
       eyebrow:"Montreal · Aquarium plants",heroA:"The exact plant",heroB:"in the photo.",
       heroP:"Bucephalandra, Anubias and ferns picked one by one. You choose the specimen, you get that one.",
       seeShop:"Browse the shop",trackShort:"Track my order",
       p1:"Free pickup",p1s:"Postal code H3S 2H8",p2:"Montreal delivery",p2s:"Flat $20",p3:"Interac payment",p3s:"After confirmation, never online",
       howT:"How it works",h1:"Choose",h1s:"The exact plant pictured.",h2:"Order",h2s:"No payment on the site.",
-      h3:"Pay by Interac",h3s:"The email address, question and password are sent to you by email.",h4:"Pickup",h4s:"Or Montreal delivery ($20), chosen when confirming your order.",
+      h3:"Payment",h3s:"<small>After the seller confirms the order</small>",h4:"Pickup or Delivery",h4s:"<small>To choose when confirming the order</small>",
       collections:"Collections",collP:"Every specimen is unique: one photo, one plant.",
       varieties:"varieties",variety:"variety",from:"from",explore:"Explore →",available:"avail.",see:"See plants →",
       home:"Home",unique:"Unique specimen",sold:"Sold",add:"Add",inCart:"✓ Added",noPlant:"No plants available right now. Check back soon!",
@@ -585,7 +647,7 @@ const T = {
       trackDesc:"Enter the number you got when ordering (e.g. TEE-10001).",check:"Check",notFound:"Order not found. Check your confirmation email.",
       s1:"Order received",s1s:"We're checking availability.",s2:"Interac payment accepted",s2s:"Thanks! Your payment is confirmed.",
       s3:"Preparing",s3s:"Your plant is being carefully prepared.",s4:"Ready",s4s:"Ready for pickup or delivery.",
-      infos:"Info",wlTitle:"No plants available right now",wlText:"Leave your email and you'll be notified as soon as new plants are available.",wlEmail:"Your email",wlBtn:"Notify me",wlDone:"Got it! You'll get an email as soon as more are available.",howWorks:"How it works",epi:"What's an epiphyte?",shopP:"All our plants, sorted by category.",footPay:"Interac e-Transfer payment only",order:"Order"}
+      infos:"Info",copyTpl:"Copy template",copiedTpl:"Template copied: paste it into your email",services:"Maintenance & aquascaping",wlTitle:"No plants available right now",wlText:"Leave your email and you'll be notified as soon as new plants are available.",wlEmail:"Your email",wlBtn:"Notify me",wlDone:"Got it! You'll get an email as soon as more are available.",howWorks:"How it works",epi:"What's an epiphyte?",shopP:"All our plants, sorted by category.",footPay:"Interac e-Transfer payment only",order:"Order"}
 };
 
 let lang = 'fr';
@@ -609,7 +671,7 @@ const avail = list => list.filter(p=>!p.vendu);
 const minPrice = list => { const a = avail(list); return a.length ? Math.min(...a.map(p=>p.price)) : null; };
 
 /* ---------- Views ---------- */
-const PAGES = ['epiphyte','boutique','fonctionnement'];
+const PAGES = ['epiphyte','boutique','fonctionnement','services'];
 function go(name, a, b){
   const h = name==='variety' ? `#/${a}/${b}` : name==='category' ? `#/${a}` : PAGES.includes(name) ? `#/${name}` : '#/';
   if(location.hash===h) route(); else location.hash = h;
@@ -631,6 +693,7 @@ function render(){
   else if(view.name==='epiphyte') app.innerHTML = epiphyteView();
   else if(view.name==='boutique') app.innerHTML = shopView();
   else if(view.name==='fonctionnement') app.innerHTML = fonctionnementView();
+  else if(view.name==='services') app.innerHTML = servicesView();
   else app.innerHTML = homeView();
   app.firstElementChild?.classList.add('fade');
   updateCount();
@@ -722,6 +785,32 @@ function catCard(c){
       <h3>${c.name[lang]}</h3><p>${c.desc[lang]}</p>
       <div class="card-foot"><span style="color:var(--muted);font-size:.9rem">${mp!==null?`${t('from')} <b style="color:var(--text)">${money(mp)}</b>`:''}</span><span class="arrow">${t('explore')}</span></div>
     </div></article>`;
+}
+
+function servicesView(){
+  const S = SERVICES[lang];
+  const mail = `mailto:${EMAIL}?subject=${encodeURIComponent(S.sujet)}`;
+  return `<section class="wrap">
+    <div class="crumbs"><a href="#" onclick="go('home');return false">${t('home')}</a><span>/</span><strong>${S.titre}</strong></div>
+    <h1 class="page-title">${S.titre}</h1>
+    <p class="page-desc">${S.intro}</p>
+
+    <div class="offers">
+      ${S.offres.map(o=>`<div class="offer"><strong>${o[0]}</strong><span>${o[1]}</span></div>`).join('')}
+    </div>
+
+    <h2 class="epi-h2">${S.demandeTitre}</h2>
+    <p class="section-intro">${S.demandeIntro} <a href="${mail}" class="mail-link">${EMAIL}</a></p>
+    <div class="req-list">
+      ${S.infos.map((x,i)=>`<div class="req"><div class="dot">${i+1}</div><div><strong>${x[0]}</strong><span>${x[1]}</span></div></div>`).join('')}
+    </div>
+
+    <div class="template-box">
+      <h3>${S.ctaTitre}</h3>
+      <p>${S.ctaTexte} <a href="${mail}" class="mail-link">${EMAIL}</a></p>
+      <button class="btn btn-primary" onclick="copyTemplate()">${t('copyTpl')}</button>
+    </div>
+  </section>`;
 }
 
 function fonctionnementView(){
@@ -847,7 +936,7 @@ function renderCart(){
   if(lastOrder) return body.innerHTML = successView();
   const items = cartItems();
   if(!items.length){
-    body.innerHTML = `<div class="empty" style="border:0">${t('empty')}<br><br><button class="btn btn-primary" onclick="closeCart();go('home')">${t('browse')}</button></div>`;
+    body.innerHTML = `<div class="empty" style="border:0">${t('empty')}<br><br><button class="btn btn-primary" onclick="closeCart();go('boutique')">${t('browse')}</button></div>`;
     return;
   }
   const f = document.getElementById('order-form');
@@ -924,7 +1013,7 @@ function successView(){
     <div class="next">
       <div><b>1</b>${t('n1')}</div><div><b>2</b>${t('n2')}</div><div><b>3</b>${t(mode==='delivery'?'n3d':'n3')}</div>
     </div>
-    <button class="btn btn-primary" style="width:100%" onclick="closeCart();go('home')">${t('done')}</button>
+    <button class="btn btn-primary" style="width:100%" onclick="closeCart();go('boutique')">${t('done')}</button>
   </div>`;
 }
 
@@ -945,6 +1034,12 @@ function checkOrder(){
 }
 
 /* ---------- Misc ---------- */
+function copyTemplate(){ copyText(SERVICES[lang].modele, t('copiedTpl')); }
+function copyText(txt, msg){
+  const done = () => toast(msg);
+  if(navigator.clipboard) navigator.clipboard.writeText(txt).then(done).catch(fallback); else fallback();
+  function fallback(){ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch{} ta.remove(); done(); }
+}
 let toastTimer;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),2400); }
 function toggleLang(){ lang = lang==='fr'?'en':'fr'; document.getElementById('lang-btn').textContent = lang==='fr'?'EN':'FR'; render(); if(document.getElementById('drawer').classList.contains('open')) renderCart(); }
